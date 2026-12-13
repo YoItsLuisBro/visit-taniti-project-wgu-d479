@@ -7,10 +7,14 @@
 
     <meta
       name="description"
-      content="Discover Taniti's tropical beaches, attractions, accommodations, dining, and travel experiences."
+      content="Discover Taniti's tropical beaches, attractions,
+          accommodations, dining, and travel experiences."
     />
 
     <title>Visit Taniti | Discover Your Island Escape</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,22 +26,22 @@
       rel="stylesheet"
     />
 
-    <!-- Global Styles -->
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
 
-    <!-- Global JavaScript -->
+    <!-- JavaScript -->
     <script src="js/main.js" defer></script>
   </head>
-  <body>
-    <!-- Accessibility -->
-    <a href="#main-content" class="skip-link"> Skip to the main content </a>
 
-    <!-- Header -->
-    <header class="site-header">
-      <div class="container">
-        <a href="index.html" class="brand"> Visit Taniti </a>
-      </div>
-    </header>
+  <body data-page="home">
+    
+    <!-- Accessibility -->
+    <a class="skip-link" href="#main-content"> Skip to main content </a>
+
+    <!-- Shared Header -->
+    <header id="site-header" class="site-header"></header>
 
     <!-- Main Content -->
     <main id="main-content" tabindex="-1">
@@ -49,28 +53,24 @@
 
           <p>
             Explore the tropical beaches, lush rainforests, and unforgettable
-            experiences of Tanity.
+            experiences of Taniti.
           </p>
 
-          <button type="button" class="btn btn-primary" id="foundation-test">
+          <a href="things-to-do.html" class="btn btn-primary">
             Explore Taniti
-          </button>
-
-          <p id="test-message" role="status"></p>
+          </a>
         </div>
       </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-      <div class="container">
-        <p>
-          &copy; <span id="current-year">2026</span>
-          Visit Taniti
-        </p>
+    <!-- Shared Footer -->
+    <footer id="site-footer" class="site-footer"></footer>
 
-        <p>Educational tourism website prototype.</p>
-      </div>
-    </footer>
+    <noscript>
+      <p>
+        JavaScript is required to display the shared navigation and interactive
+        features of this prototype.
+      </p>
+    </noscript>
   </body>
 </html>

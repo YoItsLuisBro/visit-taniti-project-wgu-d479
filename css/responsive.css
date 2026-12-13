@@ -1,0 +1,155 @@
+/* =========================================
+   VISIT TANITI
+   Responsive Layouts
+   ========================================= */
+
+/* 1. TABLETS AND SMALLER LAPTOPS */
+
+@media (max-width: 1100px) {
+  .header-inner {
+    min-height: 76px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .main-nav {
+    display: none;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+
+    padding: var(--space-md);
+
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+
+    box-shadow: var(--shadow-md);
+  }
+
+  .main-nav.is-open {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-link {
+    width: 100%;
+    min-height: 48px;
+
+    padding: var(--space-md);
+    font-size: 1rem;
+  }
+
+  .nav-link[aria-current="page"]::after {
+    display: none;
+  }
+
+  .nav-link[aria-current="page"] {
+    border-left: 3px solid var(--color-primary);
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 2. TABLETS AND MOBILE DEVICES */
+
+@media (max-width: 768px) {
+  .section {
+    padding-block: var(--space-3xl);
+  }
+
+  .page-header {
+    padding-block: var(--space-xl);
+  }
+
+  .section-heading {
+    margin-bottom: var(--space-lg);
+  }
+
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-name {
+    font-size: 1.25rem;
+  }
+
+  .brand-tagline {
+    font-size: 0.55rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-about {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* 3. SMALL MOBILE DEVICES */
+
+@media (max-width: 540px) {
+  .container {
+    width: calc(100% - 1.5rem);
+  }
+
+  .header-inner {
+    gap: var(--space-sm);
+  }
+
+  .brand-tagline {
+    display: none;
+  }
+
+  .card-grid,
+  .card-grid.two-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .card-body {
+    padding: var(--space-md);
+  }
+
+  .card-body .btn {
+    width: 100%;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-about {
+    grid-column: auto;
+  }
+
+  .menu-toggle {
+    padding-inline: 0.75rem;
+  }
+}
+
+/* 4. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .content-card:hover {
+    transform: none;
+  }
+}

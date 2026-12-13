@@ -1,0 +1,13 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 54">
+
+    <!-- Sun -->
+    <circle cx="32" cy="18" r="14" fill="#F4B860"></circle>
+
+    <!-- Ocean Wave -->
+    <path d="M3 34 Q12 26 22 34 T42 34 T61 34" fill="none" stroke="#007F86" stroke-width="5" stroke-linecap="round"></path>
+
+    <!-- Deep Ocean Wave -->
+    <path d="M5 45 Q14 37 24 45 T44 45 T59 45" fill="none" stroke="#123B4A" stroke-width="4" stroke-linecap="round"></path>
+
+</svg>

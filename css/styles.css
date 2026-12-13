@@ -44,7 +44,7 @@
   --shadow-md: 0 8px 24px rgba(18, 59, 74, 0.12);
 
   /* Layout */
-  --container-width: 1200px;
+  --container-width: 1320px;
 
   /* Transitions */
   --transition-fast: 150ms ease;
@@ -172,14 +172,13 @@ p {
 }
 
 .btn-primary {
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   color: var(--color-surface);
 }
 
 .btn-primary:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-secondary);
 }
-
 .btn-secondary {
   background: transparent;
   border-color: var(--color-primary);
@@ -233,24 +232,6 @@ p {
   }
 }
 
-/* 7. TEMPORARY FOUNDATION HEADER */
-
-.site-header {
-  padding-block: var(--space-lg);
-
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.brand {
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-  font-weight: 700;
-
-  color: var(--color-secondary);
-  text-decoration: none;
-}
-
 /* 8. TEMPORARY FOUNDATION SECTION */
 
 .foundation-section {
@@ -281,21 +262,6 @@ p {
   font-weight: 600;
 }
 
-/* 9. TEMPORARY FOUNDATION FOOTER */
-
-.site-footer {
-  padding-block: var(--space-xl);
-
-  background: var(--color-secondary);
-  color: var(--color-surface);
-  text-align: center;
-}
-
-.site-footer p + p {
-  margin-top: var(--space-sm);
-  font-size: 0.875rem;
-}
-
 /* 10. RESPONSIVE FOUNDATION */
 
 @media (max-width: 768px) {
@@ -311,4 +277,26 @@ p {
     width: 100%;
     max-width: 320px;
   }
+}
+
+/* 11. GLOBAL UTILITIES */
+
+.text-center {
+  text-align: center;
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.bg-surface {
+  background-color: var(--color-surface);
+}
+
+.bg-sand {
+  background-color: var(--color-background);
+}
+
+[hidden] {
+  display: none !important;
 }

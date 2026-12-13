@@ -1,0 +1,424 @@
+/* =========================================
+   VISIT TANITI
+   Reusable UI Components
+   ========================================= */
+
+/* 1. SITE HEADER */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
+  min-height: 88px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--space-lg);
+}
+
+/* 2. BRAND */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+
+  flex-shrink: 0;
+
+  color: var(--color-secondary);
+  text-decoration: none;
+}
+
+.brand-logo {
+  width: 48px;
+  height: 48px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.brand-tagline {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+
+  color: var(--color-text-muted);
+}
+
+/* 3. GLOBAL NAVIGATION */
+
+.main-nav {
+  display: flex;
+  align-items: center;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-xs);
+  list-style: none;
+}
+
+.nav-link {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  min-height: 48px;
+  padding: 0.65rem 0.7rem;
+
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+
+  color: var(--color-text);
+  text-decoration: none;
+
+  border-radius: var(--radius-sm);
+
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.nav-link:hover {
+  color: var(--color-primary-dark);
+  background-color: var(--color-background);
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--color-primary-dark);
+  background-color: var(--color-background);
+  font-weight: 700;
+}
+
+.nav-link[aria-current="page"]::after {
+  content: "";
+
+  position: absolute;
+  bottom: 3px;
+  left: 12px;
+  right: 12px;
+
+  height: 2px;
+
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+}
+
+/* 4. MOBILE MENU BUTTON */
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+
+  min-height: 48px;
+  padding: 0.65rem 0.85rem;
+
+  color: var(--color-secondary);
+  background: transparent;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+
+  font-weight: 600;
+}
+
+.menu-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  width: 20px;
+}
+
+.menu-icon span {
+  display: block;
+  width: 100%;
+  height: 2px;
+
+  background: currentColor;
+  border-radius: 2px;
+
+  transition: transform var(--transition-fast);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* 5. SECTION HEADINGS */
+
+.section-heading {
+  max-width: 760px;
+  margin-bottom: var(--space-xl);
+}
+
+.section-heading .eyebrow {
+  margin-bottom: var(--space-sm);
+}
+
+.section-heading h2 {
+  margin-bottom: var(--space-md);
+}
+
+.section-heading p {
+  color: var(--color-text-muted);
+}
+
+.section-heading.centered {
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* 6. PAGE HEADERS */
+
+.page-header {
+  padding-block: var(--space-3xl);
+
+  background: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page-header .eyebrow {
+  margin-bottom: var(--space-md);
+}
+
+.page-header h1 {
+  margin-bottom: var(--space-md);
+}
+
+.page-header p {
+  max-width: 760px;
+  color: var(--color-text-muted);
+}
+
+/* 7. BREADCRUMBS */
+
+.breadcrumb {
+  margin-bottom: var(--space-lg);
+}
+
+.breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: var(--space-sm);
+  list-style: none;
+
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.breadcrumb a {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.breadcrumb-list li + li::before {
+  content: "/";
+  margin-right: var(--space-sm);
+}
+
+/* 8. REUSABLE GRIDS */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.card-grid.two-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* 9. CONTENT CARDS */
+
+.content-card {
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  background: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  box-shadow: var(--shadow-sm);
+
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+.content-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.card-image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  padding: var(--space-lg);
+}
+
+.card-body h3 {
+  margin-bottom: var(--space-sm);
+}
+
+.card-body p {
+  margin-bottom: var(--space-lg);
+  color: var(--color-text-muted);
+}
+
+.card-body .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* 10. INFORMATION PANELS */
+
+.info-panel {
+  padding: var(--space-lg);
+
+  background: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+}
+
+.info-panel h3 {
+  margin-bottom: var(--space-sm);
+}
+
+.info-panel p {
+  color: var(--color-text-muted);
+}
+
+/* 11. SITE FOOTER */
+
+.site-footer {
+  padding-top: var(--space-3xl);
+
+  background: var(--color-secondary);
+  color: var(--color-surface);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+
+  gap: var(--space-xl);
+
+  padding-bottom: var(--space-xl);
+}
+
+.footer-brand-name {
+  display: block;
+
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+
+  margin-bottom: var(--space-md);
+}
+
+.footer-description {
+  max-width: 340px;
+
+  color: #dde4e6;
+  font-size: 0.9rem;
+}
+
+.footer-heading {
+  margin-bottom: var(--space-md);
+
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+
+  color: var(--color-surface);
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links a {
+  display: inline-block;
+
+  min-height: 44px;
+  padding-block: 10px;
+
+  color: #dde4e6;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+  color: var(--color-surface);
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: var(--space-md);
+
+  padding-block: var(--space-lg);
+
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+
+  color: #dde4e6;
+  font-size: 0.8rem;
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--color-accent);
+}
