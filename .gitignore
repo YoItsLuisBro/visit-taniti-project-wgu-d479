@@ -1,0 +1,23 @@
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+
+# Deployment files
+.vercel/
+
+# Environment variables
+.env
+.env.local
+
+# Temporary files
+*.log
+*.tmp
+
+# Dependencies (if added in the future)
+node_modules/
