@@ -232,54 +232,15 @@ p {
   }
 }
 
-/* 8. TEMPORARY FOUNDATION SECTION */
-
-.foundation-section {
-  padding-block: var(--space-4xl);
-  text-align: center;
-}
-
-.foundation-section .container {
-  max-width: 800px;
-}
-
-.foundation-section h1 {
-  margin-block: var(--space-md);
-}
-
-.foundation-section p {
-  max-width: 600px;
-  margin-inline: auto;
-}
-
-.foundation-section .btn {
-  margin-top: var(--space-xl);
-}
-
-#test-message {
-  margin-top: var(--space-lg);
-  color: var(--color-primary-dark);
-  font-weight: 600;
-}
-
-/* 10. RESPONSIVE FOUNDATION */
+/* 7. RESPONSIVE FOUNDATION */
 
 @media (max-width: 768px) {
-  .foundation-section {
-    padding-block: var(--space-3xl);
-  }
-
   .section {
     padding-block: var(--space-3xl);
   }
-
-  .foundation-section .btn {
-    width: 100%;
-    max-width: 320px;
-  }
 }
 
-/* 11. GLOBAL UTILITIES */
+/* 8. GLOBAL UTILITIES */
 
 .text-center {
   text-align: center;
@@ -299,4 +260,10 @@ p {
 
 [hidden] {
   display: none !important;
+}
+
+/* 9. GLOBAL ANCHOR POSITIONING */
+
+main [id] {
+  scroll-margin-top: 110px;
 }

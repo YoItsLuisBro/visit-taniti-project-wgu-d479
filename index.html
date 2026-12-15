@@ -7,13 +7,12 @@
 
     <meta
       name="description"
-      content="Discover Taniti's tropical beaches, attractions,
-          accommodations, dining, and travel experiences."
+      content="Discover Taniti's tropical beaches, volcano adventures,
+          accommodations, dining, and essential travel information."
     />
 
     <title>Visit Taniti | Discover Your Island Escape</title>
 
-    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
 
     <!-- Google Fonts -->
@@ -29,6 +28,7 @@
     <!-- Stylesheets -->
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/home.css" />
     <link rel="stylesheet" href="css/responsive.css" />
 
     <!-- JavaScript -->
@@ -36,34 +36,418 @@
   </head>
 
   <body data-page="home">
-    
-    <!-- Accessibility -->
     <a class="skip-link" href="#main-content"> Skip to main content </a>
 
-    <!-- Shared Header -->
     <header id="site-header" class="site-header"></header>
 
-    <!-- Main Content -->
     <main id="main-content" tabindex="-1">
-      <section class="foundation-section">
-        <div class="container">
-          <span class="eyebrow"> YOUR NEXT ADVENTURE </span>
+      <!-- =====================================
+             1. HERO SECTION
+             ===================================== -->
 
-          <h1>Discover Your Island Escape</h1>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-inner">
+          <div class="hero-content">
+            <span class="eyebrow hero-eyebrow">
+              YOUR NEXT ADVENTURE AWAITS
+            </span>
+
+            <h1 id="hero-title">
+              Discover your<br />
+              island escape.
+            </h1>
+
+            <p>
+              From pristine beaches and lush rainforests to volcanic landscapes,
+              discover the extraordinary beauty of Taniti.
+            </p>
+
+            <div class="hero-actions">
+              <a href="things-to-do.html" class="btn btn-accent">
+                Explore Things to Do
+              </a>
+
+              <a href="plan-your-visit.html" class="btn btn-hero-outline">
+                Plan Your Visit
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <p class="hero-location">A tropical escape in the Pacific</p>
+      </section>
+
+      <!-- =====================================
+             2. QUICK ACCESS NAVIGATION
+             ===================================== -->
+
+      <nav class="quick-access" aria-label="Popular travel planning shortcuts">
+        <div class="container quick-access-grid">
+          <a href="things-to-do.html" class="quick-access-link">
+            <span class="quick-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="m2 20 7-12 4 7 3-5 6 10Z" />
+                <path d="m7 12 2-4 2 4" />
+              </svg>
+            </span>
+
+            <span class="quick-access-text">
+              <strong>Things to Do</strong>
+              <small>Discover experiences</small>
+            </span>
+
+            <span class="quick-arrow" aria-hidden="true"> &rarr; </span>
+          </a>
+
+          <a href="where-to-stay.html" class="quick-access-link">
+            <span class="quick-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 18V7M21 18v-7M3 15h18" />
+                <path d="M3 11h18v4H3z" />
+                <path d="M6 11V8h5v3" />
+                <path d="M13 11V8h5v3" />
+              </svg>
+            </span>
+
+            <span class="quick-access-text">
+              <strong>Where to Stay</strong>
+              <small>Find accommodations</small>
+            </span>
+
+            <span class="quick-arrow" aria-hidden="true"> &rarr; </span>
+          </a>
+
+          <a href="transportation.html#rental-cars" class="quick-access-link">
+            <span class="quick-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="m5 11 2-6h10l2 6" />
+                <rect x="3" y="11" width="18" height="7" rx="2" />
+                <path d="M5 18v2M19 18v2" />
+                <path d="M7 14h1M16 14h1" />
+              </svg>
+            </span>
+
+            <span class="quick-access-text">
+              <strong>Rental Cars</strong>
+              <small>Explore at your own pace</small>
+            </span>
+
+            <span class="quick-arrow" aria-hidden="true"> &rarr; </span>
+          </a>
+
+          <a href="#travel-essentials" class="quick-access-link">
+            <span class="quick-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="5" y="4" width="14" height="17" rx="2" />
+                <path d="M9 4V2h6v2" />
+                <path d="M9 9h6M9 13h6M9 17h4" />
+              </svg>
+            </span>
+
+            <span class="quick-access-text">
+              <strong>Travel Essentials</strong>
+              <small>Know before you go</small>
+            </span>
+
+            <span class="quick-arrow" aria-hidden="true"> &rarr; </span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- =====================================
+             3. FEATURED EXPERIENCES
+             ===================================== -->
+
+      <section class="section" id="featured-experiences">
+        <div class="container">
+          <div class="section-heading centered">
+            <span class="eyebrow"> EXPLORE THE ISLAND </span>
+
+            <h2>Unforgettable Experiences</h2>
+
+            <p>
+              Whether you seek adventure or relaxation, Taniti offers something
+              for every traveler.
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <!-- Volcano -->
+            <article class="content-card">
+              <img
+                src="assets/images/volcano.jpeg"
+                alt="A volcanic mountain surrounded by greenery"
+                class="card-image"
+                loading="lazy"
+              />
+
+              <div class="card-body">
+                <span class="card-category"> ADVENTURE </span>
+
+                <h3>Volcano Adventures</h3>
+
+                <p>
+                  Discover the island's active volcano and remarkable
+                  mountainous landscapes.
+                </p>
+
+                <a href="things-to-do.html#volcano" class="btn btn-primary">
+                  Explore Volcano Visits
+                </a>
+              </div>
+            </article>
+
+            <!-- Rainforest -->
+            <article class="content-card">
+              <img
+                src="assets/images/rainforest.jpeg"
+                alt="Waterfall surrounded by tropical rainforest"
+                class="card-image"
+                loading="lazy"
+              />
+
+              <div class="card-body">
+                <span class="card-category"> NATURE </span>
+
+                <h3>Rainforest Hikes</h3>
+
+                <p>
+                  Explore lush tropical forests, discover scenic landscapes, or
+                  experience rainforest zip-lining.
+                </p>
+
+                <a href="things-to-do.html#rainforest" class="btn btn-primary">
+                  Explore the Rainforest
+                </a>
+              </div>
+            </article>
+
+            <!-- Beaches -->
+            <article class="content-card">
+              <img
+                src="assets/images/beach.jpeg"
+                alt="Tropical sandy beach and turquoise water"
+                class="card-image"
+                loading="lazy"
+              />
+
+              <div class="card-body">
+                <span class="card-category"> RELAXATION </span>
+
+                <h3>Beautiful Beaches</h3>
+
+                <p>
+                  Unwind along the beaches surrounding Yellow Leaf Bay or
+                  explore Taniti's waters through snorkeling.
+                </p>
+
+                <a href="things-to-do.html#beaches" class="btn btn-primary">
+                  Discover Beaches
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="section-action">
+            <a href="things-to-do.html" class="btn btn-secondary">
+              View All Things to Do &rarr;
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================
+             4. ACCOMMODATION PREVIEW
+             ===================================== -->
+
+      <section class="section bg-surface">
+        <div class="container split-layout">
+          <div class="split-image">
+            <img
+              src="assets/images/resort.jpeg"
+              alt="Tropical beachfront resort surrounded by greenery"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="split-content">
+            <span class="eyebrow"> REST AND RELAX </span>
+
+            <h2>Find your perfect stay.</h2>
+
+            <p>
+              From a four-star resort to charming family-owned hotels, Taniti
+              offers accommodations for different travel preferences and
+              budgets.
+            </p>
+
+            <ul class="feature-list">
+              <li>Hotels and four-star resort</li>
+              <li>Welcoming bed and breakfasts</li>
+              <li>Budget-friendly hostel</li>
+              <li>Government-regulated lodging</li>
+            </ul>
+
+            <a href="where-to-stay.html" class="btn btn-primary">
+              Explore Accommodations
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================
+             5. TRAVEL ESSENTIALS
+             UX REVISION E-R01
+             ===================================== -->
+
+      <section class="section essentials-section" id="travel-essentials">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow"> KNOW BEFORE YOU GO </span>
+
+            <h2>Travel Essentials</h2>
+
+            <p>
+              Find the important information you need before beginning your
+              island adventure.
+            </p>
+          </div>
+
+          <div class="essentials-grid">
+            <!-- Currency -->
+            <article class="essential-card">
+              <span class="essential-symbol" aria-hidden="true"> $ </span>
+
+              <h3>Currency</h3>
+
+              <strong class="essential-value"> U.S. Dollar (USD) </strong>
+
+              <p>
+                Taniti uses the U.S. dollar. Many businesses also accept major
+                credit cards.
+              </p>
+            </article>
+
+            <!-- Electricity -->
+            <article class="essential-card">
+              <span class="essential-symbol" aria-hidden="true"> V </span>
+
+              <h3>Electricity</h3>
+
+              <strong class="essential-value"> 120-volt outlets </strong>
+
+              <p>The electrical voltage is the same as in the United States.</p>
+            </article>
+
+            <!-- Language -->
+            <article class="essential-card">
+              <span class="essential-symbol" aria-hidden="true"> Aa </span>
+
+              <h3>Language</h3>
+
+              <strong class="essential-value"> English availability </strong>
+
+              <p>
+                Many younger residents speak English, although it is less common
+                in rural areas.
+              </p>
+            </article>
+
+            <!-- Healthcare -->
+            <article class="essential-card">
+              <span class="essential-symbol" aria-hidden="true"> + </span>
+
+              <h3>Healthcare</h3>
+
+              <strong class="essential-value"> Hospital and clinics </strong>
+
+              <p>
+                Taniti has one hospital and several clinics, with multilingual
+                staff available at the hospital.
+              </p>
+            </article>
+          </div>
+
+          <div class="section-action">
+            <a href="plan-your-visit.html" class="btn btn-primary">
+              View Complete Travel Guide &rarr;
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================
+             6. TRANSPORTATION
+             UX REVISION E-R02
+             ===================================== -->
+
+      <section class="section bg-surface" id="transportation-preview">
+        <div class="container split-layout">
+          <div class="split-content">
+            <span class="eyebrow"> GETTING AROUND TANITI </span>
+
+            <h2>Explore at your own pace.</h2>
+
+            <p>
+              Discover the island by rental car, bus, taxi, bicycle, or on foot.
+            </p>
+
+            <div class="rental-highlight">
+              <h3>Rental Cars</h3>
+
+              <p>
+                Rental cars are available from a local rental agency near the
+                airport.
+              </p>
+
+              <a href="transportation.html#rental-cars" class="btn btn-primary">
+                Find Rental Cars
+              </a>
+            </div>
+
+            <a href="transportation.html" class="inline-link">
+              View all transportation options &rarr;
+            </a>
+          </div>
+
+          <div class="split-image">
+            <img
+              src="assets/images/rental-car.jpeg"
+              alt="Car representing independent island travel"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================
+             7. FINAL CALL TO ACTION
+             ===================================== -->
+
+      <section class="home-cta">
+        <div class="container">
+          <span class="eyebrow"> YOUR ADVENTURE STARTS HERE </span>
+
+          <h2>Ready to discover Taniti?</h2>
 
           <p>
-            Explore the tropical beaches, lush rainforests, and unforgettable
-            experiences of Taniti.
+            Everything you need to plan your island escape is just a few clicks
+            away.
           </p>
 
-          <a href="things-to-do.html" class="btn btn-primary">
-            Explore Taniti
-          </a>
+          <div class="hero-actions">
+            <a href="plan-your-visit.html" class="btn btn-accent">
+              Plan Your Visit
+            </a>
+
+            <a href="about.html" class="btn btn-hero-outline">
+              Learn About Taniti
+            </a>
+          </div>
         </div>
       </section>
     </main>
 
-    <!-- Shared Footer -->
     <footer id="site-footer" class="site-footer"></footer>
 
     <noscript>
