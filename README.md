@@ -58,6 +58,48 @@ The prototype includes:
 Final integration testing, quality assurance, and deployment
 are pending.
 
+## Booking System
+
+Visit Taniti includes a reusable, client-side booking
+inquiry system supporting three reservation categories:
+
+### Activity Inquiries
+
+- Eight activity booking entry points.
+- Preferred date selection.
+- Participant quantity validation.
+
+### Accommodation Inquiries
+
+- Four accommodation booking entry points.
+- Check-in and check-out dates.
+- Guest quantity validation.
+- Automatic length-of-stay calculations.
+
+### Rental Car Inquiries
+
+- Dedicated rental car booking entry point.
+- Pick-up and return dates.
+- Traveler quantity validation.
+- Automatic rental duration calculations.
+
+### Shared Functionality
+
+- Configuration-driven booking engine.
+- Native HTML dialog components.
+- Required field and date validation.
+- Dynamic labels and booking summaries.
+- Editable booking inquiries.
+- Responsive form layouts.
+- Keyboard accessibility and focus restoration.
+- Clear demonstration disclaimers.
+
+All booking inquiries are simulated for educational
+purposes. No actual reservations are created, no
+payments are collected, and no booking information
+is submitted to tourism providers.
+
+
 ## Disclaimer
 
 Taniti is a fictional island. All booking interactions are

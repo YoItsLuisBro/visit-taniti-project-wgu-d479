@@ -90,7 +90,8 @@ function renderBookingDialog() {
 
         <dialog class="booking-dialog"
                 id="booking-dialog"
-                aria-labelledby="booking-title">
+                aria-labelledby="booking-title"
+                aria-describedby="booking-description">
 
             <div class="booking-inner">
 
@@ -265,11 +266,10 @@ function renderBookingDialog() {
 
                     </h2>
 
-                    <p>
-
-                        You have successfully completed
-                        the demonstration booking process.
-
+                    <p id="confirmation-description">
+                        Review your booking preferences below.
+                        You can edit your information or select
+                        Done to finish the demonstration.
                     </p>
 
                     <dl class="booking-summary">
@@ -334,13 +334,27 @@ function renderBookingDialog() {
 
                     </p>
 
-                    <button type="button"
-                            class="btn btn-primary confirmation-button"
-                            data-close-booking>
+                    
+                  <div class="booking-actions">
 
-                        Done
+                      <button type="button"
+                              class="btn btn-secondary"
+                              id="edit-booking">
 
-                    </button>
+                          Edit Inquiry
+
+                      </button>
+
+                      <button type="button"
+                              class="btn btn-primary"
+                              data-close-booking>
+
+                          Done
+
+                      </button>
+
+                  </div>
+
 
                 </div>
 
@@ -570,6 +584,8 @@ function registerBookingEvents() {
 
     dialog.setAttribute("aria-labelledby", "booking-title");
 
+    dialog.setAttribute("aria-describedby", "booking-description");
+
     dialog.showModal();
 
     document.body.classList.add("booking-open");
@@ -582,6 +598,22 @@ function registerBookingEvents() {
   dateInput.addEventListener("input", updateEndDateRules);
 
   endDateInput.addEventListener("input", updateEndDateRules);
+
+  /* EDIT EXISTING BOOKING INQUIRY */
+
+  const editBookingButton = document.getElementById("edit-booking");
+
+  editBookingButton.addEventListener("click", function () {
+    confirmationPanel.hidden = true;
+
+    formPanel.hidden = false;
+
+    dialog.setAttribute("aria-labelledby", "booking-title");
+
+    updateEndDateRules();
+
+    dateInput.focus();
+  });
 
   /* CLOSE BUTTONS */
 
@@ -658,6 +690,8 @@ function registerBookingEvents() {
     confirmationPanel.hidden = false;
 
     dialog.setAttribute("aria-labelledby", "confirmation-title");
+
+    dialog.setAttribute("aria-describedby", "confirmation-description");
 
     document.getElementById("confirmation-title").focus();
   });

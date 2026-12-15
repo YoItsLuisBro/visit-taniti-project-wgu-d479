@@ -702,3 +702,33 @@ body.booking-open {
   font-weight: 600;
   font-size: 0.875rem;
 }
+
+/* 19. BOOKING ACCESSIBILITY */
+
+.booking-dialog :focus-visible {
+  outline: 3px solid var(--color-primary-dark);
+  outline-offset: 3px;
+}
+
+.booking-dialog input:focus-visible,
+.booking-dialog select:focus-visible {
+  outline-offset: 2px;
+}
+
+#confirmation-title:focus {
+  outline: none;
+}
+
+.booking-dialog .booking-actions .btn {
+  min-height: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-dialog *,
+  .booking-dialog *::before,
+  .booking-dialog *::after {
+    scroll-behavior: auto;
+    animation: none;
+    transition: none;
+  }
+}
