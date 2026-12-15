@@ -686,3 +686,19 @@ body.booking-open {
     width: 100%;
   }
 }
+
+/* 18. BOOKING DURATION */
+
+.booking-duration {
+  padding: var(--space-md);
+
+  margin-bottom: var(--space-lg);
+
+  background: #e9f2f1;
+  color: var(--color-primary-dark);
+
+  border-radius: var(--radius-sm);
+
+  font-weight: 600;
+  font-size: 0.875rem;
+}

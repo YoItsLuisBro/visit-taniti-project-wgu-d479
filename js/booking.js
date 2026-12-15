@@ -1,11 +1,45 @@
 /* =========================================
    VISIT TANITI
    Reusable Booking Inquiry System
+   Supports Activities and Lodging
    ========================================= */
 
 "use strict";
 
-/* 1. INITIALIZATION */
+/* 1. BOOKING CONFIGURATION */
+
+const bookingConfigurations = {
+  Activity: {
+    title: "Activity Booking Inquiry",
+    selectionLabel: "Selected experience",
+    summaryLabel: "Experience",
+    startLabel: "Preferred date",
+    guestsLabel: "Number of participants",
+    summaryGuestsLabel: "Participants",
+
+    description: "Select your preferred date and the number of participants.",
+
+    requiresEndDate: false,
+    maxGuests: 20,
+  },
+
+  Lodging: {
+    title: "Accommodation Booking Inquiry",
+    selectionLabel: "Selected accommodation",
+    summaryLabel: "Accommodation",
+    startLabel: "Check-in date",
+    guestsLabel: "Number of guests",
+    summaryGuestsLabel: "Guests",
+
+    description:
+      "Select your check-in date, check-out date, and number of guests.",
+
+    requiresEndDate: true,
+    maxGuests: 10,
+  },
+};
+
+/* 2. INITIALIZATION */
 
 document.addEventListener("DOMContentLoaded", initializeBooking);
 
@@ -16,7 +50,7 @@ function initializeBooking() {
   console.log("Booking system initialized.");
 }
 
-/* 2. GENERATE BOOKING DIALOG */
+/* 3. RENDER REUSABLE DIALOG */
 
 function renderBookingDialog() {
   const dialogMarkup = `
@@ -42,21 +76,22 @@ function renderBookingDialog() {
                 <div id="booking-form-panel">
 
                     <span class="eyebrow">
-                        PLAN YOUR EXPERIENCE
+                        PLAN YOUR VISIT
                     </span>
 
                     <h2 id="booking-title">
                         Booking Inquiry
                     </h2>
 
-                    <p class="booking-description">
-                        Select your preferred date and
-                        the number of participants.
+                    <p class="booking-description"
+                       id="booking-description">
                     </p>
 
                     <div class="booking-selected">
 
-                        <span>Selected experience</span>
+                        <span id="booking-selection-label">
+                            Selected experience
+                        </span>
 
                         <strong id="booking-experience">
                             Experience
@@ -66,10 +101,15 @@ function renderBookingDialog() {
 
                     <form id="booking-form">
 
+                        <!-- START DATE -->
+
                         <div class="form-group">
 
-                            <label for="booking-date">
+                            <label for="booking-date"
+                                   id="booking-date-label">
+
                                 Preferred date
+
                             </label>
 
                             <input type="date"
@@ -79,10 +119,34 @@ function renderBookingDialog() {
 
                         </div>
 
+
+                        <!-- CONDITIONAL CHECK-OUT DATE -->
+
+                        <div class="form-group"
+                             id="booking-end-group"
+                             hidden>
+
+                            <label for="booking-end-date">
+                                Check-out date
+                            </label>
+
+                            <input type="date"
+                                   id="booking-end-date"
+                                   name="endDate"
+                                   disabled>
+
+                        </div>
+
+
+                        <!-- GUESTS -->
+
                         <div class="form-group">
 
-                            <label for="booking-guests">
+                            <label for="booking-guests"
+                                   id="booking-guests-label">
+
                                 Number of participants
+
                             </label>
 
                             <input type="number"
@@ -96,11 +160,28 @@ function renderBookingDialog() {
 
                         </div>
 
+
+                        <!-- LODGING DURATION -->
+
+                        <p class="booking-duration"
+                           id="booking-duration"
+                           role="status"
+                           hidden>
+                        </p>
+
+
+                        <!-- DISCLAIMER -->
+
                         <p class="booking-disclaimer">
+
                             This is a demonstration only.
                             No actual reservation, payment,
-                            or request to an operator will be made.
+                            or request to a provider will be made.
+
                         </p>
+
+
+                        <!-- FORM ACTIONS -->
 
                         <div class="booking-actions">
 
@@ -149,33 +230,68 @@ function renderBookingDialog() {
                     </h2>
 
                     <p>
+
                         You have successfully completed
                         the demonstration booking process.
+
                     </p>
 
                     <dl class="booking-summary">
 
                         <div>
-                            <dt>Experience</dt>
+
+                            <dt id="summary-experience-label">
+                                Experience
+                            </dt>
+
                             <dd id="summary-experience"></dd>
+
                         </div>
 
                         <div>
-                            <dt>Preferred date</dt>
+
+                            <dt id="summary-date-label">
+                                Preferred date
+                            </dt>
+
                             <dd id="summary-date"></dd>
+
+                        </div>
+
+                        <div id="summary-end-group" hidden>
+
+                            <dt>Check-out date</dt>
+
+                            <dd id="summary-end-date"></dd>
+
+                        </div>
+
+                        <div id="summary-duration-group" hidden>
+
+                            <dt>Length of stay</dt>
+
+                            <dd id="summary-duration"></dd>
+
                         </div>
 
                         <div>
-                            <dt>Participants</dt>
+
+                            <dt id="summary-guests-label">
+                                Participants
+                            </dt>
+
                             <dd id="summary-guests"></dd>
+
                         </div>
 
                     </dl>
 
                     <p class="booking-disclaimer">
+
                         No actual reservation has been made.
                         No information has been submitted
                         to a tourism provider.
+
                     </p>
 
                     <button type="button"
@@ -197,21 +313,55 @@ function renderBookingDialog() {
   document.body.insertAdjacentHTML("beforeend", dialogMarkup);
 }
 
-/* 3. GET LOCAL DATE */
+/* 4. DATE UTILITIES */
 
-function getLocalBookingDate() {
-  const today = new Date();
+function toLocalDateString(date) {
+  const year = date.getFullYear();
 
-  const year = today.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
 
-  const month = String(today.getMonth() + 1).padStart(2, "0");
-
-  const day = String(today.getDate()).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
 
   return `${year}-${month}-${day}`;
 }
 
-/* 4. REGISTER BOOKING EVENTS */
+function getLocalBookingDate() {
+  return toLocalDateString(new Date());
+}
+
+function addBookingDays(dateValue, days) {
+  const [year, month, day] = dateValue.split("-").map(Number);
+
+  const date = new Date(year, month - 1, day);
+
+  date.setDate(date.getDate() + days);
+
+  return toLocalDateString(date);
+}
+
+function calculateBookingNights(startDate, endDate) {
+  const start = Date.parse(`${startDate}T00:00:00Z`);
+
+  const end = Date.parse(`${endDate}T00:00:00Z`);
+
+  const millisecondsPerDay = 1000 * 60 * 60 * 24;
+
+  return Math.round((end - start) / millisecondsPerDay);
+}
+
+function formatBookingDate(dateValue) {
+  const [year, month, day] = dateValue.split("-").map(Number);
+
+  const date = new Date(year, month - 1, day);
+
+  return new Intl.DateTimeFormat("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  }).format(date);
+}
+
+/* 5. REGISTER BOOKING EVENTS */
 
 function registerBookingEvents() {
   const dialog = document.getElementById("booking-dialog");
@@ -222,16 +372,59 @@ function registerBookingEvents() {
 
   const confirmationPanel = document.getElementById("booking-confirmation");
 
-  const selectedExperience = document.getElementById("booking-experience");
-
   const dateInput = document.getElementById("booking-date");
 
+  const endDateInput = document.getElementById("booking-end-date");
+
+  const endDateGroup = document.getElementById("booking-end-group");
+
   const guestsInput = document.getElementById("booking-guests");
+
+  const durationElement = document.getElementById("booking-duration");
 
   let activeExperience = "";
   let activeTrigger = null;
 
-  /* OPEN BOOKING */
+  let activeConfiguration = bookingConfigurations.Activity;
+
+  /* UPDATE LODGING DATE VALIDATION */
+
+  function updateEndDateRules() {
+    endDateInput.setCustomValidity("");
+
+    durationElement.hidden = true;
+    durationElement.textContent = "";
+
+    if (!activeConfiguration.requiresEndDate) {
+      return;
+    }
+
+    if (!dateInput.value) {
+      endDateInput.min = addBookingDays(getLocalBookingDate(), 1);
+
+      return;
+    }
+
+    endDateInput.min = addBookingDays(dateInput.value, 1);
+
+    if (!endDateInput.value) {
+      return;
+    }
+
+    if (endDateInput.value <= dateInput.value) {
+      endDateInput.setCustomValidity("Check-out must be after check-in.");
+
+      return;
+    }
+
+    const nights = calculateBookingNights(dateInput.value, endDateInput.value);
+
+    durationElement.textContent = `${nights} ${nights === 1 ? "night" : "nights"} selected`;
+
+    durationElement.hidden = false;
+  }
+
+  /* OPEN BOOKING DIALOG */
 
   document.addEventListener("click", function (event) {
     const bookingButton = event.target.closest("[data-booking]");
@@ -244,22 +437,66 @@ function registerBookingEvents() {
 
     activeExperience = bookingButton.dataset.booking;
 
-    const bookingType = bookingButton.dataset.bookingType || "Experience";
+    const bookingType = bookingButton.dataset.bookingType || "Activity";
+
+    activeConfiguration =
+      bookingConfigurations[bookingType] || bookingConfigurations.Activity;
+
+    /* RESET THE FORM */
 
     form.reset();
 
     dateInput.min = getLocalBookingDate();
 
     dateInput.value = "";
+    endDateInput.value = "";
+
+    endDateInput.setCustomValidity("");
 
     guestsInput.value = "2";
 
-    selectedExperience.textContent = activeExperience;
+    guestsInput.max = String(activeConfiguration.maxGuests);
+
+    /* UPDATE TEXT AND LABELS */
 
     document.getElementById("booking-title").textContent =
-      `${bookingType} Booking Inquiry`;
+      activeConfiguration.title;
+
+    document.getElementById("booking-description").textContent =
+      activeConfiguration.description;
+
+    document.getElementById("booking-selection-label").textContent =
+      activeConfiguration.selectionLabel;
+
+    document.getElementById("booking-experience").textContent =
+      activeExperience;
+
+    document.getElementById("booking-date-label").textContent =
+      activeConfiguration.startLabel;
+
+    document.getElementById("booking-guests-label").textContent =
+      activeConfiguration.guestsLabel;
+
+    /* CONFIGURE CONDITIONAL DATE FIELD */
+
+    const requiresEndDate = activeConfiguration.requiresEndDate;
+
+    endDateGroup.hidden = !requiresEndDate;
+
+    endDateInput.disabled = !requiresEndDate;
+
+    endDateInput.required = requiresEndDate;
+
+    document.getElementById("summary-end-group").hidden = !requiresEndDate;
+
+    document.getElementById("summary-duration-group").hidden = !requiresEndDate;
+
+    updateEndDateRules();
+
+    /* RESET DIALOG PANELS */
 
     formPanel.hidden = false;
+
     confirmationPanel.hidden = true;
 
     dialog.setAttribute("aria-labelledby", "booking-title");
@@ -271,6 +508,12 @@ function registerBookingEvents() {
     dateInput.focus();
   });
 
+  /* DATE INPUT EVENTS */
+
+  dateInput.addEventListener("input", updateEndDateRules);
+
+  endDateInput.addEventListener("input", updateEndDateRules);
+
   /* CLOSE BUTTONS */
 
   dialog.addEventListener("click", function (event) {
@@ -279,7 +522,7 @@ function registerBookingEvents() {
     }
   });
 
-  /* CLOSE CLEANUP AND FOCUS RESTORATION */
+  /* RESTORE FOCUS AFTER CLOSING */
 
   dialog.addEventListener("close", function () {
     document.body.classList.remove("booking-open");
@@ -289,48 +532,64 @@ function registerBookingEvents() {
     }
   });
 
-  /* REVIEW BOOKING INQUIRY */
+  /* REVIEW AND VALIDATE INQUIRY */
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
 
     dateInput.min = getLocalBookingDate();
 
+    updateEndDateRules();
+
     if (!form.reportValidity()) {
       return;
     }
 
-    const selectedDate = dateInput.value;
-    const guests = guestsInput.value;
+    /* UPDATE SUMMARY LABELS */
 
-    const formattedDate = formatBookingDate(selectedDate);
+    document.getElementById("summary-experience-label").textContent =
+      activeConfiguration.summaryLabel;
+
+    document.getElementById("summary-date-label").textContent =
+      activeConfiguration.startLabel;
+
+    document.getElementById("summary-guests-label").textContent =
+      activeConfiguration.summaryGuestsLabel;
+
+    /* UPDATE SUMMARY VALUES */
 
     document.getElementById("summary-experience").textContent =
       activeExperience;
 
-    document.getElementById("summary-date").textContent = formattedDate;
+    document.getElementById("summary-date").textContent = formatBookingDate(
+      dateInput.value,
+    );
 
-    document.getElementById("summary-guests").textContent = guests;
+    document.getElementById("summary-guests").textContent = guestsInput.value;
+
+    /* LODGING-SPECIFIC SUMMARY */
+
+    if (activeConfiguration.requiresEndDate) {
+      const nights = calculateBookingNights(
+        dateInput.value,
+        endDateInput.value,
+      );
+
+      document.getElementById("summary-end-date").textContent =
+        formatBookingDate(endDateInput.value);
+
+      document.getElementById("summary-duration").textContent =
+        `${nights} ${nights === 1 ? "night" : "nights"}`;
+    }
+
+    /* DISPLAY CONFIRMATION */
 
     formPanel.hidden = true;
+
     confirmationPanel.hidden = false;
 
     dialog.setAttribute("aria-labelledby", "confirmation-title");
 
     document.getElementById("confirmation-title").focus();
   });
-}
-
-/* 5. FORMAT DATE */
-
-function formatBookingDate(dateValue) {
-  const parts = dateValue.split("-").map(Number);
-
-  const date = new Date(parts[0], parts[1] - 1, parts[2]);
-
-  return new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  }).format(date);
 }

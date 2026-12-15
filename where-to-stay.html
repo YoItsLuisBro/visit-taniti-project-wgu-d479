@@ -2,14 +2,20 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <meta
       name="description"
-      content="Find the perfect place to stay in Taniti, from comfortable hotels and resorts to welcoming bed and breakfasts."
+      content="Discover Taniti's four-star resort, family-owned
+          hotels, bed and breakfasts, and budget-friendly hostel."
     />
+
     <title>Where to Stay | Visit Taniti</title>
 
     <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+
+    <!-- Google Fonts -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
 
@@ -20,20 +26,30 @@
       rel="stylesheet"
     />
 
+    <!-- Stylesheets -->
+
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/activities.css" />
+    <link rel="stylesheet" href="css/lodging.css" />
     <link rel="stylesheet" href="css/responsive.css" />
 
+    <!-- JavaScript -->
+
     <script src="js/main.js" defer></script>
+    <script src="js/lodging.js" defer></script>
+    <script src="js/booking.js" defer></script>
   </head>
 
   <body data-page="lodging">
-    <a href="#main-content" class="skip-link"> Skip to main content </a>
+    <a class="skip-link" href="#main-content"> Skip to main content </a>
 
     <header id="site-header" class="site-header"></header>
 
     <main id="main-content" tabindex="-1">
-      <section class="page-header">
+      <!-- 1. ACCOMMODATION HERO -->
+
+      <section class="activities-hero lodging-hero">
         <div class="container">
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <ol class="breadcrumb-list">
@@ -45,25 +61,339 @@
             </ol>
           </nav>
 
-          <span class="eyebrow"> REST AND RELAX</span>
+          <span class="eyebrow"> REST AND RELAX </span>
 
-          <h1>Where to Stay</h1>
+          <h1>Find your perfect island stay.</h1>
 
           <p>
-            Find the perfect place to stay in Taniti, from comfortable hotels and resorts to welcoming bed and breakfasts.
+            From a four-star resort to charming family-owned hotels and
+            welcoming guesthouses, discover accommodations that suit your island
+            escape.
           </p>
+
+          <a href="#accommodations" class="btn btn-accent">
+            Explore Accommodations
+          </a>
         </div>
       </section>
 
-      <!-- Page content will be developed in E3 -->
+      <!-- 2. ACCOMMODATION DIRECTORY -->
+
+      <section class="section" id="accommodations">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow"> MAKE YOURSELF AT HOME </span>
+
+            <h2>Choose your ideal accommodation</h2>
+
+            <p>
+              Whether you are planning a romantic getaway, a family vacation, or
+              a budget-friendly adventure, explore the lodging options available
+              in Taniti.
+            </p>
+          </div>
+
+          <!-- Booking Disclaimer -->
+
+          <div class="activity-notice">
+            <strong>Plan your stay with confidence.</strong>
+
+            <p>
+              Browse accommodation categories and try our demonstration booking
+              inquiries. Actual properties, prices, and availability are not
+              provided by this educational prototype.
+            </p>
+          </div>
+
+          <!-- Accommodation Filters -->
+
+          <div
+            class="activity-filters"
+            role="group"
+            aria-label="Filter accommodations"
+          >
+            <button
+              type="button"
+              class="filter-btn"
+              data-lodging-filter="all"
+              aria-pressed="true"
+            >
+              All Stays
+            </button>
+
+            <button
+              type="button"
+              class="filter-btn"
+              data-lodging-filter="hotels"
+              aria-pressed="false"
+            >
+              Hotels &amp; Resorts
+            </button>
+
+            <button
+              type="button"
+              class="filter-btn"
+              data-lodging-filter="bnb"
+              aria-pressed="false"
+            >
+              Bed &amp; Breakfasts
+            </button>
+
+            <button
+              type="button"
+              class="filter-btn"
+              data-lodging-filter="budget"
+              aria-pressed="false"
+            >
+              Hostel
+            </button>
+          </div>
+
+          <!-- Results Counter -->
+
+          <p class="results-count" id="lodging-count" role="status">
+            Loading accommodations...
+          </p>
+
+          <!-- Generated Accommodation Cards -->
+
+          <div
+            class="card-grid two-columns lodging-grid"
+            id="lodging-grid"
+          ></div>
+        </div>
+      </section>
+
+      <!-- 3. GOVERNMENT REGULATION -->
+
+      <section class="section lodging-assurance">
+        <div class="container">
+          <div class="assurance-layout">
+            <div class="assurance-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 2 3 6v6c0 5
+                                     9 10 9 10s9-5 9-10V6z"
+                />
+
+                <path d="m8 12 3 3 5-6" />
+              </svg>
+            </div>
+
+            <div>
+              <span class="eyebrow"> VISITOR CONFIDENCE </span>
+
+              <h2>Government-regulated lodging</h2>
+
+              <p>
+                All types of lodging in Taniti are strictly regulated and
+                regularly inspected by the Tanitian government.
+              </p>
+
+              <p>
+                Before making an actual reservation, confirm accommodation
+                details, policies, prices, and availability directly with your
+                chosen provider.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ACCOMMODATION COMPARISON -->
+
+      <section class="section bg-surface">
+        <div class="container">
+          <div class="section-heading centered">
+            <span class="eyebrow"> FIND THE RIGHT FIT </span>
+
+            <h2>Which stay is right for you?</h2>
+
+            <p>
+              Use this guide to identify the type of accommodation that best
+              matches your travel preferences.
+            </p>
+          </div>
+
+          <div class="lodging-comparison">
+            <article class="info-panel">
+              <h3>Resort</h3>
+
+              <p>
+                Consider a resort if comfort and relaxation are priorities for
+                your trip.
+              </p>
+
+              <a href="#four-star-resort" class="lodging-text-link">
+                Explore Resort &rarr;
+              </a>
+            </article>
+
+            <article class="info-panel">
+              <h3>Family-Owned Hotels</h3>
+
+              <p>
+                Consider a local hotel if you prefer traditional accommodation
+                and local hospitality.
+              </p>
+
+              <a href="#family-hotels" class="lodging-text-link">
+                Explore Hotels &rarr;
+              </a>
+            </article>
+
+            <article class="info-panel">
+              <h3>Bed &amp; Breakfasts</h3>
+
+              <p>
+                Consider a bed and breakfast if you prefer a smaller, more
+                personal lodging experience.
+              </p>
+
+              <a href="#bed-and-breakfasts" class="lodging-text-link">
+                Explore B&amp;Bs &rarr;
+              </a>
+            </article>
+
+            <article class="info-panel">
+              <h3>Hostel</h3>
+
+              <p>
+                Consider the hostel if keeping accommodation expenses low is
+                important to your travel plans.
+              </p>
+
+              <a href="#hostel" class="lodging-text-link">
+                Explore Hostel &rarr;
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. LODGING FAQ -->
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow"> HELPFUL INFORMATION </span>
+
+            <h2>Accommodation questions</h2>
+          </div>
+
+          <div class="lodging-faq">
+            <details class="lodging-question">
+              <summary>What types of accommodation are available?</summary>
+
+              <p>
+                Taniti offers a large four-star resort, family-owned hotels, bed
+                and breakfasts, and an inexpensive hostel.
+              </p>
+            </details>
+
+            <details class="lodging-question">
+              <summary>Are accommodations inspected?</summary>
+
+              <p>
+                Yes. All types of lodging are strictly regulated and regularly
+                inspected by the Tanitian government.
+              </p>
+            </details>
+
+            <details class="lodging-question">
+              <summary>Can I find budget-friendly accommodation?</summary>
+
+              <p>
+                Yes. Taniti has an inexpensive hostel. Actual rates for
+                accommodation providers should be confirmed before traveling.
+              </p>
+            </details>
+
+            <details class="lodging-question">
+              <summary>Does this website make real reservations?</summary>
+
+              <p>
+                No. Booking inquiries are simulated for educational purposes. No
+                payments are collected and no reservations are submitted to
+                providers.
+              </p>
+            </details>
+
+            <details class="lodging-question">
+              <summary>What currency does Taniti use?</summary>
+
+              <p>
+                Taniti uses the U.S. dollar. Many businesses also accept major
+                credit cards.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CONTINUE PLANNING -->
+
+      <section class="activity-planning">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow"> COMPLETE YOUR VACATION PLANS </span>
+
+            <h2>More than just a place to stay.</h2>
+
+            <p>
+              Explore everything else you need to organize your island
+              adventure.
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <article class="info-panel">
+              <h3>Getting Around</h3>
+
+              <p>
+                Discover rental cars, buses, taxis, bicycles, and walking
+                options.
+              </p>
+
+              <a href="transportation.html" class="btn btn-primary">
+                View Transportation
+              </a>
+            </article>
+
+            <article class="info-panel">
+              <h3>Island Experiences</h3>
+
+              <p>
+                Discover volcano visits, rainforest hikes, beaches, and more.
+              </p>
+
+              <a href="things-to-do.html" class="btn btn-primary">
+                Explore Things to Do
+              </a>
+            </article>
+
+            <article class="info-panel">
+              <h3>Travel Essentials</h3>
+
+              <p>
+                Prepare for your vacation with essential visitor information.
+              </p>
+
+              <a href="index.html#travel-essentials" class="btn btn-secondary">
+                View Travel Essentials
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer class="site-footer" id="site-footer"></footer>
+    <footer id="site-footer" class="site-footer"></footer>
 
     <noscript>
       <p>
-        JavaScript is required to display the shared navigation and interactive
-        features of this prototype.
+        JavaScript is required to display accommodation listings, navigation,
+        and demonstration booking features.
       </p>
     </noscript>
   </body>
