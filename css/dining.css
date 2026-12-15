@@ -1,0 +1,412 @@
+/* =========================================
+   VISIT TANITI
+   Food & Dining Styles
+   ========================================= */
+
+/* 1. DINING HERO */
+
+.dining-hero {
+  background-image:
+    linear-gradient(90deg, rgba(8, 31, 39, 0.9), rgba(8, 31, 39, 0.55)),
+    url("../assets/images/dining-hero.jpg");
+
+  background-position: center;
+}
+
+.dining-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: var(--space-md);
+}
+
+.dining-outline-btn {
+  background: rgba(0, 0, 0, 0.15);
+  color: var(--color-surface);
+
+  border-color: var(--color-surface);
+}
+
+.dining-outline-btn:hover {
+  background: var(--color-surface);
+  color: var(--color-secondary);
+}
+
+/* 2. DINING STATISTICS */
+
+.dining-overview {
+  background: var(--color-surface);
+
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.dining-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.dining-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-xs);
+  padding: var(--space-xl);
+
+  text-align: center;
+
+  border-right: 1px solid var(--color-border);
+}
+
+.dining-stat:last-child {
+  border-right: 0;
+}
+
+.dining-stat strong {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+
+  color: var(--color-primary-dark);
+  line-height: 1.2;
+}
+
+.dining-stat span {
+  color: var(--color-text-muted);
+
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* 3. RESTAURANT CARDS */
+
+.dining-grid {
+  align-items: stretch;
+}
+
+.dining-card {
+  height: 100%;
+}
+
+.dining-card:target,
+.grocery-card:target {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.dining-restaurant-count {
+  display: inline-block;
+  align-self: flex-start;
+
+  padding: 0.4rem 0.8rem;
+  margin-bottom: var(--space-md);
+
+  color: var(--color-primary-dark);
+  background: #e9f2f1;
+
+  border-radius: var(--radius-sm);
+
+  font-size: 0.8rem;
+  font-weight: 700;
+
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dining-card .card-body h3 {
+  margin-bottom: var(--space-md);
+}
+
+.dining-card .dining-description {
+  margin-bottom: var(--space-lg);
+}
+
+.dining-card .activity-details {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+/* 4. DIRECTORY INFORMATION */
+
+.dining-directory-note {
+  padding: var(--space-lg);
+
+  margin-top: var(--space-xl);
+
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+}
+
+.dining-directory-note strong {
+  display: block;
+
+  margin-bottom: var(--space-sm);
+
+  color: var(--color-secondary);
+}
+
+.dining-directory-note p {
+  font-size: 0.875rem;
+}
+
+/* 5. GROCERY SECTION */
+
+.grocery-section {
+  background: #e9f2f1;
+}
+
+.grocery-intro {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  align-items: center;
+
+  gap: var(--space-3xl);
+
+  margin-bottom: var(--space-3xl);
+}
+
+.grocery-intro-content .eyebrow {
+  margin-bottom: var(--space-md);
+}
+
+.grocery-intro-content h2 {
+  margin-bottom: var(--space-lg);
+}
+
+.grocery-intro-content p {
+  margin-bottom: var(--space-xl);
+
+  color: var(--color-text-muted);
+}
+
+.grocery-image {
+  overflow: hidden;
+
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.grocery-image img {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+
+  object-fit: cover;
+}
+
+/* 6. GROCERY CARDS */
+
+.grocery-grid {
+  align-items: stretch;
+}
+
+.grocery-card {
+  display: flex;
+  flex-direction: column;
+
+  padding: var(--space-lg);
+
+  background: var(--color-surface);
+
+  border: 1px solid #d4e4e2;
+  border-radius: var(--radius-md);
+
+  box-shadow: var(--shadow-sm);
+}
+
+.grocery-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 56px;
+  height: 56px;
+
+  margin-bottom: var(--space-lg);
+
+  background: #e9f2f1;
+  color: var(--color-primary-dark);
+
+  border-radius: var(--radius-md);
+}
+
+.grocery-icon svg {
+  width: 28px;
+  height: 28px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.grocery-card h3 {
+  margin-bottom: var(--space-md);
+}
+
+.grocery-card > p {
+  margin-bottom: var(--space-lg);
+
+  color: var(--color-text-muted);
+}
+
+.grocery-card .activity-details {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+/* 7. CONVENIENCE STORE HOURS */
+
+.store-hours {
+  display: inline-block;
+  align-self: flex-start;
+
+  padding: 0.35rem 0.75rem;
+  margin-bottom: var(--space-md);
+
+  background: #fff0d8;
+  color: #67440c;
+
+  border-radius: var(--radius-sm);
+
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* 8. DINING ESSENTIALS */
+
+.dining-section-action {
+  display: flex;
+  justify-content: center;
+
+  margin-top: var(--space-xl);
+}
+
+/* 9. FREQUENTLY ASKED QUESTIONS */
+
+.dining-faq {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-md);
+
+  max-width: 1000px;
+}
+
+.dining-question {
+  background: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  box-shadow: var(--shadow-sm);
+}
+
+.dining-question summary {
+  min-height: 48px;
+
+  padding: var(--space-lg);
+
+  color: var(--color-secondary);
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.dining-question summary:hover {
+  color: var(--color-primary-dark);
+}
+
+.dining-question[open] summary {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dining-question p {
+  padding: var(--space-lg);
+
+  color: var(--color-text-muted);
+}
+
+/* =========================================
+   RESPONSIVE DINING STYLES
+   ========================================= */
+
+@media (max-width: 1100px) {
+  .grocery-intro {
+    gap: var(--space-xl);
+  }
+
+  .dining-stat {
+    padding: var(--space-lg);
+  }
+}
+
+@media (max-width: 768px) {
+  .grocery-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .grocery-image img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .dining-stat {
+    padding: var(--space-md);
+  }
+
+  .dining-stat span {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .dining-hero {
+    background-image:
+      linear-gradient(rgba(8, 31, 39, 0.8), rgba(8, 31, 39, 0.8)),
+      url("../assets/images/dining-hero.jpg");
+  }
+
+  .dining-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dining-hero-actions .btn {
+    width: 100%;
+  }
+
+  .dining-stat {
+    padding: 1rem 0.25rem;
+  }
+
+  .dining-stat span {
+    font-size: 0.7rem;
+    overflow-wrap: anywhere;
+  }
+
+  .grocery-card {
+    padding: var(--space-md);
+  }
+
+  .grocery-intro-content .btn,
+  .dining-section-action .btn {
+    width: 100%;
+  }
+
+  .dining-question summary,
+  .dining-question p {
+    padding: var(--space-md);
+  }
+
+  .dining-directory-note {
+    padding: var(--space-md);
+  }
+}

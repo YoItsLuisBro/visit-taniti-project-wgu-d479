@@ -2,14 +2,20 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <meta
       name="description"
-      content="Discover local flavors, international cuisine, and dining options throughout the island."
+      content="Discover Taniti's local cuisine, American-style
+          restaurants, Pan-Asian dining, and grocery stores."
     />
-    <title>Food & Dining | Visit Taniti</title>
+
+    <title>Food &amp; Dining | Visit Taniti</title>
 
     <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+
+    <!-- Google Fonts -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
 
@@ -20,20 +26,29 @@
       rel="stylesheet"
     />
 
+    <!-- Stylesheets -->
+
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/activities.css" />
+    <link rel="stylesheet" href="css/dining.css" />
     <link rel="stylesheet" href="css/responsive.css" />
 
+    <!-- JavaScript -->
+
     <script src="js/main.js" defer></script>
+    <script src="js/dining.js" defer></script>
   </head>
 
   <body data-page="dining">
-    <a href="#main-content" class="skip-link"> Skip to main content </a>
+    <a class="skip-link" href="#main-content"> Skip to main content </a>
 
     <header id="site-header" class="site-header"></header>
 
     <main id="main-content" tabindex="-1">
-      <section class="page-header">
+      <!-- 1. DINING HERO -->
+
+      <section class="activities-hero dining-hero">
         <div class="container">
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <ol class="breadcrumb-list">
@@ -41,29 +56,436 @@
                 <a href="index.html">Home</a>
               </li>
 
-              <li aria-current="page">Food & Dining</li>
+              <li aria-current="page">Food &amp; Dining</li>
             </ol>
           </nav>
 
           <span class="eyebrow"> TASTE THE ISLAND </span>
 
-          <h1>Food & Dining</h1>
+          <h1>Discover the flavors of Taniti.</h1>
 
           <p>
-            Discover local flavors, international cuisine, and dining options throughout the island.
+            From local fish and rice to familiar American favorites and
+            Pan-Asian cuisine, discover dining options throughout the island.
           </p>
+
+          <div class="dining-hero-actions">
+            <a href="#restaurants" class="btn btn-accent">
+              Explore Restaurants
+            </a>
+
+            <a href="#grocery-stores" class="btn dining-outline-btn">
+              Find Grocery Stores
+            </a>
+          </div>
         </div>
       </section>
 
-      <!-- Page content will be developed in E3 -->
+      <!-- 2. DINING STATISTICS -->
+
+      <section class="dining-overview" aria-label="Dining options at a glance">
+        <div class="container dining-stats">
+          <div class="dining-stat">
+            <strong>10</strong>
+            <span>Restaurants</span>
+          </div>
+
+          <div class="dining-stat">
+            <strong>3</strong>
+            <span>Cuisine Categories</span>
+          </div>
+
+          <div class="dining-stat">
+            <strong>5</strong>
+            <span>Grocery and Convenience Stores</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. RESTAURANT DIRECTORY -->
+
+      <section class="section" id="restaurants">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow"> FIND YOUR FAVORITE FLAVORS </span>
+
+            <h2>Explore local dining</h2>
+
+            <p>
+              Taniti offers ten restaurants across three cuisine categories.
+              Explore your options and find a dining experience that suits you.
+            </p>
+          </div>
+
+          <!-- Cuisine Filters -->
+
+          <div
+            class="activity-filters"
+            role="group"
+            aria-label="Filter restaurants by cuisine"
+          >
+            <button
+              type="button"
+              class="filter-btn"
+              data-dining-filter="all"
+              aria-pressed="true"
+            >
+              All Cuisines
+            </button>
+
+            <button
+              type="button"
+              class="filter-btn"
+              data-dining-filter="local"
+              aria-pressed="false"
+            >
+              Local Cuisine
+            </button>
+
+            <button
+              type="button"
+              class="filter-btn"
+              data-dining-filter="american"
+              aria-pressed="false"
+            >
+              American
+            </button>
+
+            <button
+              type="button"
+              class="filter-btn"
+              data-dining-filter="asian"
+              aria-pressed="false"
+            >
+              Pan-Asian
+            </button>
+          </div>
+
+          <!-- Results Counter -->
+
+          <p class="results-count" id="dining-count" role="status">
+            Loading cuisine categories...
+          </p>
+
+          <!-- Generated Restaurant Categories -->
+
+          <div class="card-grid dining-grid" id="dining-grid"></div>
+
+          <!-- Information Notice -->
+
+          <div class="dining-directory-note">
+            <strong>About these listings</strong>
+
+            <p>
+              Restaurants are grouped by cuisine. Individual restaurant names,
+              menus, prices, and reservation information are not available in
+              this prototype. Photographs are illustrative.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. GROCERY AND CONVENIENCE STORES -->
+
+      <section class="section grocery-section" id="grocery-stores">
+        <div class="container">
+          <div class="grocery-intro">
+            <div class="grocery-intro-content">
+              <span class="eyebrow"> EVERYDAY ESSENTIALS </span>
+
+              <h2>Groceries &amp; Essentials</h2>
+
+              <p>
+                Whether you are preparing your own meals, purchasing snacks, or
+                looking for everyday essentials, Taniti offers several grocery
+                and convenience store options.
+              </p>
+
+              <a href="#convenience-store" class="btn btn-primary">
+                Find the 24-Hour Store
+              </a>
+            </div>
+
+            <div class="grocery-image">
+              <img
+                src="assets/images/groceries.jpeg"
+                alt="Illustrative grocery store with food and produce"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <!-- Grocery Listings -->
+
+          <div class="card-grid grocery-grid">
+            <article class="grocery-card" id="supermarkets">
+              <span class="grocery-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 3h2l3 13h11l3-10H6" />
+                  <circle cx="9" cy="20" r="1" />
+                  <circle cx="18" cy="20" r="1" />
+                </svg>
+              </span>
+
+              <span class="activity-category"> 2 STORES </span>
+
+              <h3>Supermarkets</h3>
+
+              <p>
+                Taniti has two supermarkets for visitors looking to purchase
+                groceries and food supplies.
+              </p>
+
+              <details class="activity-details">
+                <summary>View Store Information</summary>
+
+                <p>
+                  Confirm individual store locations, opening hours, and product
+                  availability locally.
+                </p>
+              </details>
+            </article>
+
+            <article class="grocery-card" id="small-grocery-stores">
+              <span class="grocery-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="m3 10 2 11h14l2-11Z" />
+                  <path d="m8 10 4-7 4 7" />
+                  <path d="M9 14v3M15 14v3" />
+                </svg>
+              </span>
+
+              <span class="activity-category"> 2 STORES </span>
+
+              <h3>Smaller Grocery Stores</h3>
+
+              <p>
+                Two smaller grocery stores provide additional options for
+                purchasing everyday food supplies.
+              </p>
+
+              <details class="activity-details">
+                <summary>View Store Information</summary>
+
+                <p>
+                  Check local opening hours and available products before
+                  visiting.
+                </p>
+              </details>
+            </article>
+
+            <article class="grocery-card" id="convenience-store">
+              <span class="grocery-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l4 2" />
+                </svg>
+              </span>
+
+              <span class="activity-category"> 1 STORE </span>
+
+              <h3>Convenience Store</h3>
+
+              <span class="store-hours"> Open 24 Hours </span>
+
+              <p>
+                Taniti has one convenience store that is open 24 hours a day.
+              </p>
+
+              <details class="activity-details">
+                <summary>View Store Information</summary>
+
+                <p>
+                  The convenience store provides an option outside normal
+                  shopping hours. Confirm its location locally.
+                </p>
+              </details>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. DINING ESSENTIALS -->
+
+      <section class="section bg-surface" id="dining-essentials">
+        <div class="container">
+          <div class="section-heading centered">
+            <span class="eyebrow"> HELPFUL VISITOR INFORMATION </span>
+
+            <h2>Know before you dine.</h2>
+
+            <p>
+              Prepare for your dining experience by understanding Taniti's local
+              regulations and practical visitor information.
+            </p>
+          </div>
+
+          <div class="card-grid two-columns">
+            <article class="info-panel">
+              <h3>Currency &amp; Payment</h3>
+
+              <p>
+                Taniti uses the U.S. dollar. Many businesses also accept euros,
+                yen, and major credit cards.
+              </p>
+            </article>
+
+            <article class="info-panel">
+              <h3>Alcohol Service Hours</h3>
+
+              <p>
+                Alcohol cannot be served or sold between midnight and 9:00 a.m.
+              </p>
+            </article>
+
+            <article class="info-panel">
+              <h3>Legal Drinking Age</h3>
+
+              <p>The legal drinking age in Taniti is 18 years old.</p>
+            </article>
+
+            <article class="info-panel">
+              <h3>National Holidays</h3>
+
+              <p>
+                Many restaurants and tourist attractions close during national
+                holidays. Plan your visits accordingly.
+              </p>
+            </article>
+          </div>
+
+          <div class="dining-section-action">
+            <a href="plan-your-visit.html" class="btn btn-secondary">
+              View Complete Travel Guide &rarr;
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. FREQUENTLY ASKED QUESTIONS -->
+
+      <section class="section" id="dining-faq">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow"> DINING QUESTIONS </span>
+
+            <h2>Frequently asked questions</h2>
+          </div>
+
+          <div class="dining-faq">
+            <details class="dining-question">
+              <summary>How many restaurants are on Taniti?</summary>
+
+              <p>
+                Taniti has ten restaurants: five serving mostly local fish and
+                rice, three serving American-style meals, and two serving
+                Pan-Asian cuisine.
+              </p>
+            </details>
+
+            <details class="dining-question">
+              <summary>Where can I experience local cuisine?</summary>
+
+              <p>
+                Five restaurants primarily serve local fish and rice. Explore
+                the Local Cuisine category in the restaurant directory.
+              </p>
+            </details>
+
+            <details class="dining-question">
+              <summary>Can I purchase groceries on the island?</summary>
+
+              <p>
+                Yes. Taniti has two supermarkets, two smaller grocery stores,
+                and one convenience store open 24 hours a day.
+              </p>
+            </details>
+
+            <details class="dining-question">
+              <summary>Are restaurants open on national holidays?</summary>
+
+              <p>
+                Many restaurants close during national holidays. Confirm opening
+                hours before planning your visit.
+              </p>
+            </details>
+
+            <details class="dining-question">
+              <summary>
+                Can I reserve a restaurant through this website?
+              </summary>
+
+              <p>
+                No. This educational prototype provides general dining
+                information. Individual restaurant reservation systems are not
+                available.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. CONTINUE PLANNING -->
+
+      <section class="activity-planning">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow"> MAKE THE MOST OF YOUR VACATION </span>
+
+            <h2>Continue exploring Taniti.</h2>
+
+            <p>
+              Complete your vacation plans with activities, accommodations, and
+              transportation information.
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <article class="info-panel">
+              <h3>Island Experiences</h3>
+
+              <p>
+                Discover volcano excursions, beaches, rainforest adventures, and
+                local culture.
+              </p>
+
+              <a href="things-to-do.html" class="btn btn-primary">
+                Explore Things to Do
+              </a>
+            </article>
+
+            <article class="info-panel">
+              <h3>Where to Stay</h3>
+
+              <p>
+                Find accommodation options that suit your travel preferences.
+              </p>
+
+              <a href="where-to-stay.html" class="btn btn-primary">
+                Explore Accommodations
+              </a>
+            </article>
+
+            <article class="info-panel">
+              <h3>Getting Around</h3>
+
+              <p>Explore transportation options throughout the island.</p>
+
+              <a href="transportation.html" class="btn btn-secondary">
+                View Transportation
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer class="site-footer" id="site-footer"></footer>
+    <footer id="site-footer" class="site-footer"></footer>
 
     <noscript>
       <p>
-        JavaScript is required to display the shared navigation and interactive
-        features of this prototype.
+        JavaScript is required to display the restaurant directory, category
+        filters, and shared navigation.
       </p>
     </noscript>
   </body>
