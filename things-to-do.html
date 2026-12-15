@@ -2,15 +2,20 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <meta
       name="description"
-      content="Discover attractions and activities in Taniti."
+      content="Discover Taniti's volcano, rainforest adventures,
+          beaches, sightseeing, culture, and entertainment."
     />
+
     <title>Things to Do | Visit Taniti</title>
 
     <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
 
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,20 +25,27 @@
       rel="stylesheet"
     />
 
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/activities.css" />
     <link rel="stylesheet" href="css/responsive.css" />
 
+    <!-- JavaScript -->
     <script src="js/main.js" defer></script>
+    <script src="js/activities.js" defer></script>
+    <script src="js/booking.js" defer></script>
   </head>
 
   <body data-page="activities">
-    <a href="#main-content" class="skip-link"> Skip to main content </a>
+    <a class="skip-link" href="#main-content"> Skip to main content </a>
 
     <header id="site-header" class="site-header"></header>
 
     <main id="main-content" tabindex="-1">
-      <section class="page-header">
+      <!-- 1. PAGE HERO -->
+
+      <section class="activities-hero">
         <div class="container">
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <ol class="breadcrumb-list">
@@ -47,54 +59,194 @@
 
           <span class="eyebrow"> EXPLORE TANITI </span>
 
-          <h1>Things to Do</h1>
+          <h1>Adventure starts here.</h1>
 
           <p>
-            Discover outdoor adventures, cultural experiences, beautiful
-            beaches, and unforgettable island attractions.
+            Discover natural wonders, thrilling adventures, local culture, and
+            unforgettable experiences throughout the island of Taniti.
           </p>
-        </div>
-      </section>
-      
-      <!-- Temporary activity destinations -->
 
-      <section class="section" id="volcano">
-        <div class="container">
-          <h2>Volcano Adventures</h2>
-          <p>
-            Discover Taniti's active volcano. Additional activity information
-            will be added in E3.
-          </p>
+          <a href="#experiences" class="btn btn-accent">
+            Explore Experiences
+          </a>
         </div>
       </section>
 
-      <section class="section bg-surface" id="rainforest">
+      <!-- 2. ACTIVITY DIRECTORY -->
+
+      <section class="section" id="experiences">
         <div class="container">
-          <h2>Rainforest Adventures</h2>
-          <p>
-            Explore Taniti's tropical rainforest. Additional activity
-            information will be added in E3.
+          <div class="section-heading">
+            <span class="eyebrow"> SOMETHING FOR EVERY TRAVELER </span>
+
+            <h2>Find your next experience</h2>
+
+            <p>
+              From exploring an active volcano to relaxing along Yellow Leaf
+              Bay, choose an experience that suits your island adventure.
+            </p>
+          </div>
+
+          <!-- Booking Disclaimer -->
+
+          <div class="activity-notice">
+            <strong>Planning your adventure?</strong>
+
+            <p>
+              Explore activity information and try our demonstration booking
+              inquiries. No actual reservations or payments are made.
+            </p>
+          </div>
+
+          <!-- Category Filters -->
+
+          <div
+            class="activity-filters"
+            role="group"
+            aria-label="Filter experiences by category"
+          >
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              All Experiences
+            </button>
+
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="nature"
+              aria-pressed="false"
+            >
+              Nature &amp; Adventure
+            </button>
+
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="water"
+              aria-pressed="false"
+            >
+              Beaches &amp; Water
+            </button>
+
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="sightseeing"
+              aria-pressed="false"
+            >
+              Sightseeing
+            </button>
+
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="culture"
+              aria-pressed="false"
+            >
+              Culture
+            </button>
+
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="entertainment"
+              aria-pressed="false"
+            >
+              Entertainment
+            </button>
+          </div>
+
+          <!-- Results Counter -->
+
+          <p class="results-count" id="activity-count" role="status">
+            Loading experiences...
           </p>
+
+          <!-- Activity Cards: Generated by JavaScript -->
+
+          <div class="card-grid activity-grid" id="activity-grid"></div>
         </div>
       </section>
 
-      <section class="section" id="beaches">
+      <!-- 3. UPCOMING EXPERIENCES -->
+
+      <section class="section bg-surface">
         <div class="container">
-          <h2>Beaches</h2>
-          <p>
-            Discover the beaches surrounding Yellow Leaf Bay. Additional
-            information will be added in E3.
-          </p>
+          <div class="section-heading">
+            <span class="eyebrow"> LOOKING AHEAD </span>
+
+            <h2>Coming to Taniti</h2>
+          </div>
+
+          <article class="info-panel">
+            <span class="upcoming-label"> PLANNED ATTRACTION </span>
+
+            <h3>Nine-hole golf course</h3>
+
+            <p>
+              A nine-hole golf course is planned for Taniti. It is not currently
+              available for booking through this prototype.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. TRAVEL INFORMATION -->
+
+      <section class="activity-planning">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow"> MAKE THE MOST OF YOUR VISIT </span>
+
+            <h2>Plan before you explore.</h2>
+
+            <p>
+              Prepare for your island adventures by reviewing transportation
+              options and essential visitor information.
+            </p>
+          </div>
+
+          <div class="card-grid two-columns">
+            <article class="info-panel">
+              <h3>Getting Around</h3>
+
+              <p>
+                Explore rental cars, buses, taxis, bicycles, and walking
+                options.
+              </p>
+
+              <a href="transportation.html" class="btn btn-primary">
+                View Transportation
+              </a>
+            </article>
+
+            <article class="info-panel">
+              <h3>Travel Essentials</h3>
+
+              <p>
+                Learn about currency, electricity, safety, healthcare, and
+                national holidays.
+              </p>
+
+              <a href="plan-your-visit.html" class="btn btn-secondary">
+                View Travel Guide
+              </a>
+            </article>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer" id="site-footer"></footer>
+    <footer id="site-footer" class="site-footer"></footer>
 
     <noscript>
       <p>
-        JavaScript is required to display the shared navigation and interactive
-        features of this prototype.
+        JavaScript is required to display the activity directory, category
+        filters, and demonstration booking features.
       </p>
     </noscript>
   </body>
