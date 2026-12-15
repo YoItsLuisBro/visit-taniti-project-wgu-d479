@@ -11,9 +11,15 @@
 const bookingConfigurations = {
   Activity: {
     title: "Activity Booking Inquiry",
+
     selectionLabel: "Selected experience",
     summaryLabel: "Experience",
+
     startLabel: "Preferred date",
+    endLabel: "",
+    durationLabel: "",
+    durationUnit: "",
+
     guestsLabel: "Number of participants",
     summaryGuestsLabel: "Participants",
 
@@ -25,9 +31,15 @@ const bookingConfigurations = {
 
   Lodging: {
     title: "Accommodation Booking Inquiry",
+
     selectionLabel: "Selected accommodation",
     summaryLabel: "Accommodation",
+
     startLabel: "Check-in date",
+    endLabel: "Check-out date",
+    durationLabel: "Length of stay",
+    durationUnit: "night",
+
     guestsLabel: "Number of guests",
     summaryGuestsLabel: "Guests",
 
@@ -36,6 +48,27 @@ const bookingConfigurations = {
 
     requiresEndDate: true,
     maxGuests: 10,
+  },
+
+  Rental: {
+    title: "Rental Car Booking Inquiry",
+
+    selectionLabel: "Selected vehicle",
+    summaryLabel: "Vehicle",
+
+    startLabel: "Pick-up date",
+    endLabel: "Return date",
+    durationLabel: "Rental duration",
+    durationUnit: "day",
+
+    guestsLabel: "Number of travelers",
+    summaryGuestsLabel: "Travelers",
+
+    description:
+      "Select your preferred pick-up date, return date, and number of travelers.",
+
+    requiresEndDate: true,
+    maxGuests: 8,
   },
 };
 
@@ -126,8 +159,11 @@ function renderBookingDialog() {
                              id="booking-end-group"
                              hidden>
 
-                            <label for="booking-end-date">
-                                Check-out date
+                            <label for="booking-end-date"
+                                   id="booking-end-date-label">
+
+                                    Check-out date
+
                             </label>
 
                             <input type="date"
@@ -260,7 +296,9 @@ function renderBookingDialog() {
 
                         <div id="summary-end-group" hidden>
 
-                            <dt>Check-out date</dt>
+                            <dt id="summary-end-date-label">
+                              Check-out date
+                            </dt>
 
                             <dd id="summary-end-date"></dd>
 
@@ -268,7 +306,9 @@ function renderBookingDialog() {
 
                         <div id="summary-duration-group" hidden>
 
-                            <dt>Length of stay</dt>
+                            <dt id="summary-duration-label">
+                              Length of stay
+                            </dt>
 
                             <dd id="summary-duration"></dd>
 
@@ -339,7 +379,7 @@ function addBookingDays(dateValue, days) {
   return toLocalDateString(date);
 }
 
-function calculateBookingNights(startDate, endDate) {
+function calculateBookingDuration(startDate, endDate) {
   const start = Date.parse(`${startDate}T00:00:00Z`);
 
   const end = Date.parse(`${endDate}T00:00:00Z`);
@@ -347,6 +387,12 @@ function calculateBookingNights(startDate, endDate) {
   const millisecondsPerDay = 1000 * 60 * 60 * 24;
 
   return Math.round((end - start) / millisecondsPerDay);
+}
+
+function formatBookingDuration(duration, unit) {
+  const label = duration === 1 ? unit : `${unit}s`;
+
+  return `${duration} ${label}`;
 }
 
 function formatBookingDate(dateValue) {
@@ -412,14 +458,28 @@ function registerBookingEvents() {
     }
 
     if (endDateInput.value <= dateInput.value) {
-      endDateInput.setCustomValidity("Check-out must be after check-in.");
+      const startLabel = activeConfiguration.startLabel;
+
+      const endLabel = activeConfiguration.endLabel;
+
+      endDateInput.setCustomValidity(
+        `${endLabel} must be after ` + `${startLabel.toLowerCase()}.`,
+      );
 
       return;
     }
 
-    const nights = calculateBookingNights(dateInput.value, endDateInput.value);
+    const duration = calculateBookingDuration(
+      dateInput.value,
+      endDateInput.value,
+    );
 
-    durationElement.textContent = `${nights} ${nights === 1 ? "night" : "nights"} selected`;
+    const formattedDuration = formatBookingDuration(
+      duration,
+      activeConfiguration.durationUnit,
+    );
+
+    durationElement.textContent = `${formattedDuration} selected`;
 
     durationElement.hidden = false;
   }
@@ -473,6 +533,15 @@ function registerBookingEvents() {
 
     document.getElementById("booking-date-label").textContent =
       activeConfiguration.startLabel;
+
+    document.getElementById("booking-end-date-label").textContent =
+      activeConfiguration.endLabel;
+
+    document.getElementById("summary-end-date-label").textContent =
+      activeConfiguration.endLabel;
+
+    document.getElementById("summary-duration-label").textContent =
+      activeConfiguration.durationLabel;
 
     document.getElementById("booking-guests-label").textContent =
       activeConfiguration.guestsLabel;
@@ -567,10 +636,10 @@ function registerBookingEvents() {
 
     document.getElementById("summary-guests").textContent = guestsInput.value;
 
-    /* LODGING-SPECIFIC SUMMARY */
+    /* DATE RANGE SUMMARY */
 
     if (activeConfiguration.requiresEndDate) {
-      const nights = calculateBookingNights(
+      const duration = calculateBookingDuration(
         dateInput.value,
         endDateInput.value,
       );
@@ -579,7 +648,7 @@ function registerBookingEvents() {
         formatBookingDate(endDateInput.value);
 
       document.getElementById("summary-duration").textContent =
-        `${nights} ${nights === 1 ? "night" : "nights"}`;
+        formatBookingDuration(duration, activeConfiguration.durationUnit);
     }
 
     /* DISPLAY CONFIRMATION */

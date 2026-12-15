@@ -2,14 +2,20 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <meta
       name="description"
-      content="Explore transportation options for arriving in Taniti and traveling around the island."
+      content="Plan your arrival in Taniti and explore rental
+          cars, buses, taxis, bicycles, and walking options."
     />
+
     <title>Transportation | Visit Taniti</title>
 
     <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+
+    <!-- Google Fonts -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
 
@@ -20,20 +26,30 @@
       rel="stylesheet"
     />
 
+    <!-- Stylesheets -->
+
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/activities.css" />
+    <link rel="stylesheet" href="css/transportation.css" />
     <link rel="stylesheet" href="css/responsive.css" />
 
+    <!-- JavaScript -->
+
     <script src="js/main.js" defer></script>
+    <script src="js/transportation.js" defer></script>
+    <script src="js/booking.js" defer></script>
   </head>
 
   <body data-page="transportation">
-    <a href="#main-content" class="skip-link"> Skip to main content </a>
+    <a class="skip-link" href="#main-content"> Skip to main content </a>
 
     <header id="site-header" class="site-header"></header>
 
     <main id="main-content" tabindex="-1">
-      <section class="page-header">
+      <!-- 1. TRANSPORTATION HERO -->
+
+      <section class="activities-hero transportation-hero">
         <div class="container">
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <ol class="breadcrumb-list">
@@ -45,43 +61,472 @@
             </ol>
           </nav>
 
-          <span class="eyebrow"> GETTING HERE AND GETTING AROUND </span>
+          <span class="eyebrow"> YOUR JOURNEY STARTS HERE </span>
 
-          <h1>Transportation</h1>
+          <h1>Getting here. Getting around.</h1>
 
           <p>
-            Explore transportation options for arriving in Taniti and traveling
-            around the island.
+            Discover how to arrive in Taniti and explore the island by rental
+            car, bus, taxi, bicycle, or on foot.
           </p>
+
+          <div class="transport-hero-actions">
+            <a href="#rental-cars" class="btn btn-accent"> Find Rental Cars </a>
+
+            <a href="#arrival" class="btn transport-outline-btn">
+              Arrival Information
+            </a>
+          </div>
         </div>
       </section>
 
-      <!-- Temporary rental car destination -->
+      <!-- 2. TRANSPORTATION SHORTCUTS -->
 
-      <section class="section" id="rental-cars">
-        <div class="container">
-          <div class="section-heading">
-            <span class="eyebrow"> GETTING AROUND TANITI </span>
+      <nav class="transport-shortcuts" aria-label="Transportation shortcuts">
+        <div class="container transport-shortcut-grid">
+          <a href="#rental-cars">
+            <strong>Rental Cars</strong>
+            <span>Near the airport</span>
+          </a>
+
+          <a href="#arrival">
+            <strong>Arriving in Taniti</strong>
+            <span>Air and cruise</span>
+          </a>
+
+          <a href="#public-buses">
+            <strong>Public Transit</strong>
+            <span>Daily bus service</span>
+          </a>
+
+          <a href="#getting-around">
+            <strong>Getting Around</strong>
+            <span>All transportation options</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- 3. RENTAL CARS
+             UX REVISION E-R02 -->
+
+      <section class="section rental-section" id="rental-cars">
+        <div class="container transport-split">
+          <div class="transport-image">
+            <img
+              src="assets/images/rental-car.jpeg"
+              alt="Illustrative rental vehicle for island travel"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="transport-copy">
+            <span class="eyebrow"> EXPLORE AT YOUR OWN PACE </span>
 
             <h2>Rental Cars</h2>
 
             <p>
-              Rental cars are available from a local rental agency near the
-              airport.
+              A rental car offers an independent way to explore Taniti and
+              travel between island attractions.
+            </p>
+
+            <div class="rental-location">
+              <span class="location-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M20 10c0 5-8 11-8 11
+                                         S4 15 4 10a8 8 0 1 1 16 0Z"
+                  />
+
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+
+              <div>
+                <h3>Near the airport</h3>
+
+                <p>
+                  Rental cars are available from a local rental agency near
+                  Taniti's airport.
+                </p>
+              </div>
+            </div>
+
+            <ul class="transport-checklist">
+              <li>Confirm rental rates and availability.</li>
+
+              <li>Check the provider's driver requirements.</li>
+
+              <li>Review insurance and return policies.</li>
+            </ul>
+
+            <button
+              type="button"
+              class="btn btn-primary"
+              data-booking="Rental Car"
+              data-booking-type="Rental"
+            >
+              Book Rental Car
+            </button>
+
+            <p class="rental-disclaimer">
+              Demonstration booking only. No vehicle will actually be reserved.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ARRIVAL INFORMATION -->
+
+      <section class="section bg-surface" id="arrival">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow"> BEGIN YOUR ISLAND ADVENTURE </span>
+
+            <h2>Arriving in Taniti</h2>
+
+            <p>
+              Visitors primarily arrive by airplane, although the island also
+              receives a small cruise ship.
             </p>
           </div>
 
-          <p>Additional transportation information will be added in E6.</p>
+          <div class="card-grid two-columns">
+            <!-- Airport -->
+
+            <article class="content-card arrival-card" id="airport">
+              <img
+                src="assets/images/airport.jpg"
+                alt="Illustrative small passenger aircraft"
+                class="card-image"
+                loading="lazy"
+              />
+
+              <div class="card-body">
+                <span class="activity-category"> PRIMARY ARRIVAL METHOD </span>
+
+                <h3>Arrival by Air</h3>
+
+                <p>
+                  Almost all visitors arrive by air. Taniti's small airport
+                  accommodates small jets and propeller planes.
+                </p>
+
+                <details class="activity-details">
+                  <summary>View Airport Information</summary>
+
+                  <p>
+                    The airport is undergoing expansion to accommodate larger
+                    jets in the future. Confirm flight schedules and baggage
+                    requirements with your airline.
+                  </p>
+                </details>
+
+                <a href="#rental-cars" class="btn btn-secondary">
+                  Find Airport-Area Rental Cars
+                </a>
+              </div>
+            </article>
+
+            <!-- Cruise -->
+
+            <article class="content-card arrival-card" id="cruise">
+              <img
+                src="assets/images/cruise-ship.jpg"
+                alt="Illustrative cruise ship near a harbor"
+                class="card-image"
+                loading="lazy"
+              />
+
+              <div class="card-body">
+                <span class="activity-category">
+                  ALTERNATIVE ARRIVAL METHOD
+                </span>
+
+                <h3>Arrival by Cruise</h3>
+
+                <p>
+                  A small cruise ship docks in Yellow Leaf Bay for one night
+                  each week.
+                </p>
+
+                <details class="activity-details">
+                  <summary>View Cruise Information</summary>
+
+                  <p>
+                    Confirm arrival times, departure times, and shore excursion
+                    arrangements with your cruise provider.
+                  </p>
+                </details>
+
+                <a href="#getting-around" class="btn btn-secondary">
+                  Explore Ground Transportation
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. GROUND TRANSPORTATION -->
+
+      <section class="section" id="getting-around">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow"> DISCOVER THE ISLAND </span>
+
+            <h2>Getting Around Taniti</h2>
+
+            <p>
+              Choose from public buses, private buses, taxis, bicycles, and
+              walkable areas.
+            </p>
+          </div>
+
+          <!-- Transportation Filters -->
+
+          <div
+            class="activity-filters"
+            role="group"
+            aria-label="Filter ground transportation"
+          >
+            <button
+              type="button"
+              class="filter-btn"
+              data-transport-filter="all"
+              aria-pressed="true"
+            >
+              All Options
+            </button>
+
+            <button
+              type="button"
+              class="filter-btn"
+              data-transport-filter="transit"
+              aria-pressed="false"
+            >
+              Buses &amp; Taxis
+            </button>
+
+            <button
+              type="button"
+              class="filter-btn"
+              data-transport-filter="active"
+              aria-pressed="false"
+            >
+              Cycling &amp; Walking
+            </button>
+          </div>
+
+          <p class="results-count" id="transport-count" role="status">
+            Loading transportation options...
+          </p>
+
+          <!-- JavaScript-generated cards -->
+
+          <div class="card-grid transport-grid" id="transport-grid"></div>
+
+          <div class="transport-directory-note">
+            <h3>Prefer a rental vehicle?</h3>
+
+            <p>The local rental car agency is located near the airport.</p>
+
+            <a href="#rental-cars" class="btn btn-primary">
+              View Rental Car Information
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. IMPORTANT TRANSPORTATION INFORMATION -->
+
+      <section class="section transport-essentials" id="transport-essentials">
+        <div class="container">
+          <div class="section-heading centered">
+            <span class="eyebrow"> KNOW BEFORE YOU GO </span>
+
+            <h2>Transportation Essentials</h2>
+
+            <p>
+              Keep these important details in mind when planning your island
+              transportation.
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <article class="info-panel">
+              <span class="transport-fact"> 5 AM – 11 PM </span>
+
+              <h3>Public Bus Hours</h3>
+
+              <p>
+                Public buses operate in Taniti City every day from 5 a.m. to 11
+                p.m.
+              </p>
+            </article>
+
+            <article class="info-panel">
+              <span class="transport-fact"> REQUIRED </span>
+
+              <h3>Bicycle Helmets</h3>
+
+              <p>
+                Bicycle helmets are required by law. Both bicycles and helmets
+                are available from rental vendors.
+              </p>
+            </article>
+
+            <article class="info-panel">
+              <span class="transport-fact"> WALKABLE AREAS </span>
+
+              <h3>Explore on Foot</h3>
+
+              <p>
+                Taniti City and the area surrounding Merriton Landing are easy
+                to explore on foot.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. TRANSPORTATION FAQ -->
+
+      <section class="section bg-surface" id="transportation-faq">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow"> HELPFUL INFORMATION </span>
+
+            <h2>Transportation questions</h2>
+          </div>
+
+          <div class="transport-faq">
+            <details class="transport-question">
+              <summary>Where can I rent a car?</summary>
+
+              <p>
+                Rental cars are available from a local rental agency near the
+                airport.
+              </p>
+            </details>
+
+            <details class="transport-question">
+              <summary>How do most visitors arrive in Taniti?</summary>
+
+              <p>
+                Almost all visitors arrive by air. Some visitors arrive on a
+                small cruise ship that docks in Yellow Leaf Bay.
+              </p>
+            </details>
+
+            <details class="transport-question">
+              <summary>What are the public bus operating hours?</summary>
+
+              <p>Public buses serve Taniti City daily from 5 a.m. to 11 p.m.</p>
+            </details>
+
+            <details class="transport-question">
+              <summary>Are buses available outside Taniti City?</summary>
+
+              <p>Yes. Private buses serve the remainder of the island.</p>
+            </details>
+
+            <details class="transport-question">
+              <summary>Where are taxis available?</summary>
+
+              <p>Taxis are available in Taniti City.</p>
+            </details>
+
+            <details class="transport-question">
+              <summary>Do I need a helmet when riding a bicycle?</summary>
+
+              <p>
+                Yes. Bicycle helmets are required by law. Several vendors rent
+                both bicycles and helmets.
+              </p>
+            </details>
+
+            <details class="transport-question">
+              <summary>Is Taniti suitable for walking?</summary>
+
+              <p>
+                Taniti City is fairly flat and very walkable. The area
+                surrounding Merriton Landing is also easy to explore on foot.
+              </p>
+            </details>
+
+            <details class="transport-question">
+              <summary>Can I reserve a real rental car here?</summary>
+
+              <p>
+                No. The rental inquiry is an educational demonstration. No
+                reservation or payment is processed.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. CONTINUE PLANNING -->
+
+      <section class="activity-planning">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow"> COMPLETE YOUR JOURNEY </span>
+
+            <h2>Where will your adventure take you?</h2>
+
+            <p>
+              Continue organizing your trip by exploring accommodations,
+              activities, and essential visitor information.
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <article class="info-panel">
+              <h3>Things to Do</h3>
+
+              <p>
+                Discover volcano excursions, beaches, and rainforest adventures.
+              </p>
+
+              <a href="things-to-do.html" class="btn btn-primary">
+                Explore Experiences
+              </a>
+            </article>
+
+            <article class="info-panel">
+              <h3>Where to Stay</h3>
+
+              <p>Find a suitable accommodation for your island vacation.</p>
+
+              <a href="where-to-stay.html" class="btn btn-primary">
+                Explore Accommodations
+              </a>
+            </article>
+
+            <article class="info-panel">
+              <h3>Travel Essentials</h3>
+
+              <p>
+                Review currency, electricity, healthcare, and other visitor
+                information.
+              </p>
+
+              <a href="index.html#travel-essentials" class="btn btn-secondary">
+                View Travel Essentials
+              </a>
+            </article>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer" id="site-footer"></footer>
+    <footer id="site-footer" class="site-footer"></footer>
 
     <noscript>
       <p>
-        JavaScript is required to display the shared navigation and interactive
-        features of this prototype.
+        JavaScript is required to display ground transportation listings, shared
+        navigation, and booking features.
       </p>
     </noscript>
   </body>
