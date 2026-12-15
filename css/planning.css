@@ -1,0 +1,566 @@
+/* =========================================
+   VISIT TANITI
+   Travel Planning Styles
+   ========================================= */
+
+/* 1. PLANNING HERO */
+
+.planning-hero {
+  background-image:
+    linear-gradient(90deg, rgba(8, 31, 39, 0.9), rgba(8, 31, 39, 0.55)),
+    url("../assets/images/travel-planning.jpg");
+
+  background-position: center;
+}
+
+/* 2. TRAVEL SHORTCUTS */
+
+.planning-shortcuts {
+  background: var(--color-surface);
+
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.planning-shortcut-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.planning-shortcut-grid a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  gap: var(--space-xs);
+
+  min-height: 100px;
+  padding: var(--space-lg);
+
+  border-right: 1px solid var(--color-border);
+
+  text-decoration: none;
+
+  transition: background-color var(--transition-fast);
+}
+
+.planning-shortcut-grid a:last-child {
+  border-right: 0;
+}
+
+.planning-shortcut-grid a:hover {
+  background: #e9f2f1;
+}
+
+.planning-shortcut-grid strong {
+  color: var(--color-primary-dark);
+
+  font-size: 1rem;
+}
+
+.planning-shortcut-grid span {
+  color: var(--color-text-muted);
+
+  font-size: 0.85rem;
+}
+
+/* 3. TRAVEL ESSENTIALS */
+
+.planning-essentials {
+  background: #e9f2f1;
+}
+
+.priority-grid {
+  align-items: stretch;
+}
+
+.priority-card {
+  padding: var(--space-xl);
+
+  background: var(--color-surface);
+
+  border: 1px solid #d4e4e2;
+  border-top: 5px solid var(--color-primary);
+
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-sm);
+}
+
+.priority-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 64px;
+  height: 64px;
+
+  margin-bottom: var(--space-lg);
+
+  color: var(--color-primary-dark);
+  background: #e9f2f1;
+
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+
+  border-radius: var(--radius-md);
+}
+
+.priority-card h3 {
+  margin-bottom: var(--space-md);
+
+  font-size: 1.5rem;
+}
+
+.priority-value {
+  display: block;
+
+  margin-bottom: var(--space-lg);
+
+  color: var(--color-primary-dark);
+
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.3;
+}
+
+.priority-card > p {
+  margin-bottom: var(--space-lg);
+
+  color: var(--color-text-muted);
+}
+
+.planning-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-sm);
+
+  padding-left: 1.25rem;
+
+  color: var(--color-text);
+}
+
+.priority-card:target,
+.visitor-card:target {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+/* 4. ADDITIONAL VISITOR INFORMATION */
+
+.additional-heading {
+  margin-top: var(--space-3xl);
+}
+
+.visitor-card {
+  display: flex;
+  flex-direction: column;
+
+  padding: var(--space-lg);
+
+  background: var(--color-surface);
+
+  border: 1px solid #d4e4e2;
+  border-radius: var(--radius-md);
+
+  box-shadow: var(--shadow-sm);
+}
+
+.visitor-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  margin-bottom: var(--space-lg);
+
+  background: #e9f2f1;
+  color: var(--color-primary-dark);
+
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+
+  border-radius: var(--radius-md);
+}
+
+.visitor-card h3 {
+  margin-bottom: var(--space-md);
+}
+
+.visitor-card p {
+  color: var(--color-text-muted);
+
+  font-size: 0.95rem;
+}
+
+.visitor-card p + p {
+  margin-top: var(--space-md);
+}
+
+.planning-link {
+  display: inline-block;
+
+  min-height: 44px;
+
+  padding-block: 0.65rem;
+
+  color: var(--color-primary-dark);
+
+  font-size: 0.875rem;
+  font-weight: 600;
+
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.visitor-card .planning-link {
+  margin-top: auto;
+}
+
+.planning-link:hover {
+  color: var(--color-secondary);
+}
+
+/* 5. FAQ SEARCH */
+
+.faq-search-panel {
+  max-width: 1000px;
+
+  margin-bottom: var(--space-xl);
+}
+
+.faq-search-panel label {
+  display: block;
+
+  margin-bottom: var(--space-sm);
+
+  color: var(--color-secondary);
+
+  font-weight: 600;
+}
+
+.faq-search-row {
+  display: flex;
+
+  gap: var(--space-md);
+}
+
+.faq-search-row input {
+  flex: 1;
+
+  min-width: 0;
+  min-height: 52px;
+
+  padding: 0.8rem 1rem;
+
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  border: 1px solid #86989e;
+  border-radius: var(--radius-sm);
+}
+
+.faq-search-panel .results-count {
+  margin-top: var(--space-md);
+  margin-bottom: 0;
+}
+
+.faq-search-row button:disabled,
+.checklist-footer button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 6. FAQ QUESTIONS */
+
+.travel-faq-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-md);
+
+  max-width: 1000px;
+}
+
+.travel-question {
+  background: var(--color-background);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.travel-question summary {
+  min-height: 48px;
+
+  padding: var(--space-lg);
+
+  color: var(--color-secondary);
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.travel-question summary:hover {
+  color: var(--color-primary-dark);
+}
+
+.travel-question[open] summary {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.travel-question p {
+  padding: var(--space-lg);
+
+  color: var(--color-text-muted);
+}
+
+.travel-question .planning-link {
+  margin-inline: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+
+/* 7. FAQ EMPTY STATE */
+
+.faq-empty {
+  max-width: 1000px;
+
+  padding: var(--space-2xl);
+
+  text-align: center;
+
+  background: var(--color-background);
+
+  border: 1px dashed #86989e;
+  border-radius: var(--radius-lg);
+}
+
+.faq-empty h3 {
+  margin-bottom: var(--space-md);
+}
+
+.faq-empty p {
+  margin-bottom: var(--space-lg);
+
+  color: var(--color-text-muted);
+}
+
+/* 8. TRAVEL CHECKLIST */
+
+.checklist-panel {
+  max-width: 1000px;
+
+  padding: var(--space-xl);
+
+  background: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-sm);
+}
+
+.checklist-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: var(--space-md);
+
+  margin-bottom: var(--space-lg);
+}
+
+.checklist-header p {
+  color: var(--color-primary-dark);
+
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.checklist-progress {
+  display: block;
+
+  width: 100%;
+  height: 12px;
+
+  margin-bottom: var(--space-xl);
+
+  appearance: none;
+
+  border: none;
+  border-radius: var(--radius-full);
+
+  overflow: hidden;
+
+  background: #e0e8e8;
+  color: var(--color-primary);
+}
+
+.checklist-progress::-webkit-progress-bar {
+  background: #e0e8e8;
+}
+
+.checklist-progress::-webkit-progress-value {
+  background: var(--color-primary);
+}
+
+.checklist-progress::-moz-progress-bar {
+  background: var(--color-primary);
+}
+
+.travel-checklist-items {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-sm);
+}
+
+.travel-checklist-item {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-md);
+
+  min-height: 54px;
+  padding: var(--space-md);
+
+  background: var(--color-background);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+
+  cursor: pointer;
+}
+
+.travel-checklist-item input {
+  width: 20px;
+  height: 20px;
+
+  flex-shrink: 0;
+
+  accent-color: var(--color-primary-dark);
+
+  cursor: pointer;
+}
+
+.travel-checklist-item:hover {
+  background: #e9f2f1;
+}
+
+.travel-checklist-item.is-complete {
+  background: #e9f2f1;
+}
+
+.travel-checklist-item.is-complete span {
+  color: var(--color-text-muted);
+
+  text-decoration: line-through;
+}
+
+.checklist-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: var(--space-lg);
+
+  margin-top: var(--space-xl);
+}
+
+.checklist-footer p {
+  max-width: 450px;
+
+  color: var(--color-text-muted);
+
+  font-size: 0.8rem;
+}
+
+/* =========================================
+   RESPONSIVE TRAVEL PLANNING
+   ========================================= */
+
+@media (max-width: 1100px) {
+  .planning-shortcut-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .planning-shortcut-grid a:nth-child(2) {
+    border-right: 0;
+  }
+
+  .planning-shortcut-grid a:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--color-border);
+  }
+}
+
+@media (max-width: 768px) {
+  .priority-card {
+    padding: var(--space-lg);
+  }
+
+  .planning-shortcut-grid a {
+    min-height: 88px;
+    padding: var(--space-md);
+  }
+}
+
+@media (max-width: 540px) {
+  .planning-hero {
+    background-image:
+      linear-gradient(rgba(8, 31, 39, 0.8), rgba(8, 31, 39, 0.8)),
+      url("../assets/images/travel-planning.jpg");
+  }
+
+  .planning-shortcut-grid a {
+    text-align: center;
+  }
+
+  .planning-shortcut-grid strong {
+    font-size: 0.9rem;
+  }
+
+  .planning-shortcut-grid span {
+    font-size: 0.75rem;
+  }
+
+  .priority-card,
+  .visitor-card,
+  .checklist-panel {
+    padding: var(--space-md);
+  }
+
+  .faq-search-row {
+    flex-direction: column;
+  }
+
+  .faq-search-row .btn {
+    width: 100%;
+  }
+
+  .travel-question summary,
+  .travel-question p {
+    padding: var(--space-md);
+  }
+
+  .faq-empty {
+    padding: var(--space-lg);
+  }
+
+  .checklist-header,
+  .checklist-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .checklist-footer .btn {
+    width: 100%;
+  }
+}

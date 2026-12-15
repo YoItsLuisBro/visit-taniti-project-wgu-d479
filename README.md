@@ -41,7 +41,22 @@ No compilation or package installation is required.
 
 ## Project Status
 
-In development.
+All seven primary website pages have been implemented.
+
+The prototype includes:
+
+- Responsive desktop, tablet, and mobile layouts.
+- Shared navigation and reusable interface components.
+- Interactive activity, accommodation, dining, and
+  transportation directories.
+- Simulated activity, accommodation, and rental car inquiries.
+- Booking date validation and duration calculations.
+- Searchable travel FAQs.
+- A locally saved travel preparation checklist.
+- Five design revisions informed by guerrilla usability testing.
+
+Final integration testing, quality assurance, and deployment
+are pending.
 
 ## Disclaimer
 

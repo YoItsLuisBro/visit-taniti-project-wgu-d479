@@ -2,14 +2,21 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <meta
       name="description"
-      content="Learn about Taniti's natural landscapes, communities, culture, and tropical surroundings."
+      content="Learn about Taniti's geography, population,
+          economy, native architecture, natural landscapes,
+          Taniti City, and Merriton Landing."
     />
+
     <title>About Taniti | Visit Taniti</title>
 
     <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+
+    <!-- Google Fonts -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
 
@@ -20,20 +27,28 @@
       rel="stylesheet"
     />
 
+    <!-- Stylesheets -->
+
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/activities.css" />
+    <link rel="stylesheet" href="css/about.css" />
     <link rel="stylesheet" href="css/responsive.css" />
+
+    <!-- JavaScript -->
 
     <script src="js/main.js" defer></script>
   </head>
 
   <body data-page="about">
-    <a href="#main-content" class="skip-link"> Skip to main content </a>
+    <a class="skip-link" href="#main-content"> Skip to main content </a>
 
     <header id="site-header" class="site-header"></header>
 
     <main id="main-content" tabindex="-1">
-      <section class="page-header">
+      <!-- 1. ABOUT HERO -->
+
+      <section class="activities-hero about-hero">
         <div class="container">
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <ol class="breadcrumb-list">
@@ -47,23 +62,436 @@
 
           <span class="eyebrow"> DISCOVER OUR ISLAND </span>
 
-          <h1>About Taniti</h1>
+          <h1>A small island. Endless discoveries.</h1>
 
           <p>
-            Learn about Taniti's natural landscapes, communities, culture, and tropical surroundings.
+            Get to know Taniti's natural landscapes, communities, local economy,
+            and the places that make the island a unique destination.
           </p>
+
+          <a href="#island-overview" class="btn btn-accent">
+            Discover the Island
+          </a>
         </div>
       </section>
 
-      <!-- Page content will be developed in E3 -->
+      <!-- 2. ISLAND FACTS -->
+
+      <section class="island-facts" aria-label="Taniti at a glance">
+        <div class="container island-facts-grid">
+          <div class="island-fact">
+            <strong>~20,000</strong>
+
+            <span>Indigenous Population</span>
+          </div>
+
+          <div class="island-fact">
+            <strong>Under 500 mi&sup2;</strong>
+
+            <span>Island Area</span>
+          </div>
+
+          <div class="island-fact">
+            <strong>Pacific Ocean</strong>
+
+            <span>Location</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ISLAND OVERVIEW -->
+
+      <section class="section" id="island-overview">
+        <div class="container about-split">
+          <div class="about-image">
+            <img
+              src="assets/images/hero-island.jpeg"
+              alt="Illustrative tropical island with mountains and coastal waters"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="about-copy">
+            <span class="eyebrow"> WELCOME TO TANITI </span>
+
+            <h2>A tropical island in the Pacific.</h2>
+
+            <p>
+              Taniti is a small tropical island located in the Pacific Ocean.
+              Although its area is less than 500 square miles, the island offers
+              a varied natural landscape.
+            </p>
+
+            <p>
+              From sandy and rocky beaches to tropical rainforests and
+              mountainous terrain, Taniti offers visitors a variety of
+              environments to explore.
+            </p>
+
+            <p>
+              The island also features a small, protected harbor and a
+              mountainous interior with a small active volcano.
+            </p>
+
+            <a href="things-to-do.html" class="btn btn-primary">
+              Explore Island Experiences
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ISLAND GEOGRAPHY -->
+
+      <section class="section bg-surface" id="geography">
+        <div class="container">
+          <div class="section-heading centered">
+            <span class="eyebrow"> NATURAL WONDERS </span>
+
+            <h2>Discover Taniti's landscapes.</h2>
+
+            <p>
+              Explore the diverse natural environments found throughout the
+              island.
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <article class="content-card">
+              <img
+                src="assets/images/beach.jpeg"
+                alt="Illustrative tropical white sandy beach"
+                class="card-image"
+                loading="lazy"
+              />
+
+              <div class="card-body">
+                <span class="activity-category"> COASTAL LANDSCAPES </span>
+
+                <h3>Beaches &amp; Coastline</h3>
+
+                <p>
+                  Taniti has both sandy and rocky beaches. White sandy beaches
+                  surround Yellow Leaf Bay.
+                </p>
+
+                <a href="things-to-do.html#beaches" class="btn btn-secondary">
+                  Explore Beaches
+                </a>
+              </div>
+            </article>
+
+            <article class="content-card">
+              <img
+                src="assets/images/rainforest.jpeg"
+                alt="Illustrative lush tropical rainforest"
+                class="card-image"
+                loading="lazy"
+              />
+
+              <div class="card-body">
+                <span class="activity-category"> TROPICAL NATURE </span>
+
+                <h3>Tropical Rainforests</h3>
+
+                <p>
+                  Lush rainforests provide opportunities for hiking,
+                  exploration, and zip-lining.
+                </p>
+
+                <a
+                  href="things-to-do.html#rainforest"
+                  class="btn btn-secondary"
+                >
+                  Explore the Rainforest
+                </a>
+              </div>
+            </article>
+
+            <article class="content-card">
+              <img
+                src="assets/images/volcano.jpeg"
+                alt="Illustrative volcanic mountain landscape"
+                class="card-image"
+                loading="lazy"
+              />
+
+              <div class="card-body">
+                <span class="activity-category"> MOUNTAINOUS INTERIOR </span>
+
+                <h3>Mountains &amp; Volcano</h3>
+
+                <p>
+                  Taniti's mountainous interior contains a small active volcano,
+                  one of its popular attractions.
+                </p>
+
+                <a href="things-to-do.html#volcano" class="btn btn-secondary">
+                  Explore Volcano Visits
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. PEOPLE AND ECONOMY -->
+
+      <section class="section" id="people-and-economy">
+        <div class="container about-split">
+          <div class="about-copy">
+            <span class="eyebrow"> PEOPLE &amp; LOCAL ECONOMY </span>
+
+            <h2>An island shaped by its communities.</h2>
+
+            <p>
+              Taniti has an indigenous population of approximately 20,000
+              people.
+            </p>
+
+            <p>
+              Historically, much of the island's economy was dominated by
+              fishing and agriculture.
+            </p>
+
+            <p>
+              Tourism has increased in recent years, bringing growing
+              opportunities for accommodation, dining, transportation,
+              entertainment, and sightseeing.
+            </p>
+
+            <p>
+              Visitors can experience local fish and rice dishes and explore the
+              island's native architecture, museum, and galleries.
+            </p>
+
+            <a href="food-and-dining.html" class="btn btn-primary">
+              Discover Local Cuisine
+            </a>
+          </div>
+
+          <div class="about-image">
+            <img
+              src="assets/images/island-economy.jpg"
+              alt="Illustrative coastal fishing community"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CULTURE AND LOCAL EXPERIENCES -->
+
+      <section class="section culture-section" id="culture">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow"> DISCOVER LOCAL CHARACTER </span>
+
+            <h2>Culture &amp; Local Experiences</h2>
+
+            <p>
+              Discover different ways to learn about Taniti through its
+              architecture, local history, art, and cuisine.
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <article class="info-panel">
+              <h3>Native Architecture</h3>
+
+              <p>
+                Explore Taniti City's native architecture while discovering the
+                surrounding community on foot.
+              </p>
+
+              <a href="#taniti-city" class="about-text-link">
+                Discover Taniti City &rarr;
+              </a>
+            </article>
+
+            <article class="info-panel">
+              <h3>History &amp; Art</h3>
+
+              <p>
+                Visit the local history museum and discover the island's art
+                galleries.
+              </p>
+
+              <a
+                href="things-to-do.html#history-museum"
+                class="about-text-link"
+              >
+                Explore Cultural Activities &rarr;
+              </a>
+            </article>
+
+            <article class="info-panel">
+              <h3>Local Cuisine</h3>
+
+              <p>
+                Five restaurants primarily serve local fish and rice, offering
+                an opportunity to experience local dining.
+              </p>
+
+              <a
+                href="food-and-dining.html#local-cuisine"
+                class="about-text-link"
+              >
+                Discover Local Food &rarr;
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. PLACES TO EXPLORE -->
+
+      <section class="section bg-surface" id="places-to-explore">
+        <div class="container">
+          <div class="section-heading centered">
+            <span class="eyebrow"> GET TO KNOW THE ISLAND </span>
+
+            <h2>Places to Explore</h2>
+
+            <p>
+              Discover the communities and visitor areas highlighted throughout
+              Taniti.
+            </p>
+          </div>
+
+          <div class="card-grid two-columns about-place-grid">
+            <!-- Taniti City -->
+
+            <article class="content-card about-place-card" id="taniti-city">
+              <img
+                src="assets/images/taniti-city.jpg"
+                alt="Illustrative tropical coastal town"
+                class="card-image"
+                loading="lazy"
+              />
+
+              <div class="card-body">
+                <span class="activity-category">
+                  ARCHITECTURE &amp; SIGHTSEEING
+                </span>
+
+                <h3>Taniti City</h3>
+
+                <p>
+                  Many tourists spend much of their visit in Taniti City. The
+                  city features native architecture and nearby white sandy
+                  beaches surrounding Yellow Leaf Bay.
+                </p>
+
+                <p>
+                  Taniti City is relatively flat and very walkable. Public buses
+                  and taxis are also available.
+                </p>
+
+                <a href="things-to-do.html#taniti-city" class="btn btn-primary">
+                  Explore Taniti City
+                </a>
+              </div>
+            </article>
+
+            <!-- Merriton Landing -->
+
+            <article
+              class="content-card about-place-card"
+              id="merriton-landing"
+            >
+              <img
+                src="assets/images/merriton-landing.jpg"
+                alt="Illustrative tropical waterfront entertainment area"
+                class="card-image"
+                loading="lazy"
+              />
+
+              <div class="card-body">
+                <span class="activity-category">
+                  ENTERTAINMENT &amp; LEISURE
+                </span>
+
+                <h3>Merriton Landing</h3>
+
+                <p>
+                  Merriton Landing is a rapidly developing area on the north
+                  side of Yellow Leaf Bay.
+                </p>
+
+                <p>
+                  Many entertainment activities are located in this area, and
+                  visitors staying nearby can easily explore on foot.
+                </p>
+
+                <a
+                  href="things-to-do.html#family-entertainment"
+                  class="btn btn-primary"
+                >
+                  Explore Entertainment
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Yellow Leaf Bay -->
+
+          <article class="bay-highlight" id="yellow-leaf-bay">
+            <img
+              src="assets/images/beach.jpeg"
+              alt="Illustrative tropical bay with sandy coastline"
+              loading="lazy"
+            />
+
+            <div>
+              <span class="eyebrow"> COASTAL ESCAPE </span>
+
+              <h3>Yellow Leaf Bay</h3>
+
+              <p>
+                White sandy beaches surround Yellow Leaf Bay. The bay also
+                welcomes a small cruise ship for one night each week.
+              </p>
+
+              <a href="things-to-do.html#beaches" class="about-text-link">
+                Discover Beaches &rarr;
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 8. FINAL CALL TO ACTION -->
+
+      <section class="about-cta">
+        <div class="container">
+          <span class="eyebrow"> YOUR ISLAND ADVENTURE AWAITS </span>
+
+          <h2>Experience Taniti for yourself.</h2>
+
+          <p>
+            Explore activities, discover accommodations, and find everything you
+            need to prepare for your island escape.
+          </p>
+
+          <div class="about-cta-actions">
+            <a href="plan-your-visit.html" class="btn btn-accent">
+              Plan Your Visit
+            </a>
+
+            <a href="things-to-do.html" class="btn about-outline-btn">
+              Explore Things to Do
+            </a>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer class="site-footer" id="site-footer"></footer>
+    <footer id="site-footer" class="site-footer"></footer>
 
     <noscript>
       <p>
-        JavaScript is required to display the shared navigation and interactive
-        features of this prototype.
+        Island information remains available. Shared navigation requires
+        JavaScript.
       </p>
     </noscript>
   </body>

@@ -1,0 +1,369 @@
+/* =========================================
+   VISIT TANITI
+   About the Island Styles
+   ========================================= */
+
+/* 1. ABOUT HERO */
+
+.about-hero {
+  min-height: 480px;
+
+  background-image:
+    linear-gradient(90deg, rgba(8, 31, 39, 0.9), rgba(8, 31, 39, 0.55)),
+    url("../assets/images/hero-island.jpg");
+
+  background-position: center;
+}
+
+/* 2. ISLAND FACTS */
+
+.island-facts {
+  background: var(--color-surface);
+
+  border-bottom: 1px solid var(--color-border);
+
+  box-shadow: var(--shadow-sm);
+}
+
+.island-facts-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.island-fact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-sm);
+
+  padding: var(--space-xl);
+
+  text-align: center;
+
+  border-right: 1px solid var(--color-border);
+}
+
+.island-fact:last-child {
+  border-right: 0;
+}
+
+.island-fact strong {
+  color: var(--color-primary-dark);
+
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-weight: 700;
+
+  line-height: 1.3;
+}
+
+.island-fact span {
+  color: var(--color-text-muted);
+
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* 3. EDITORIAL SPLIT LAYOUT */
+
+.about-split {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  align-items: center;
+
+  gap: var(--space-3xl);
+}
+
+.about-image {
+  overflow: hidden;
+
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-md);
+}
+
+.about-image img {
+  width: 100%;
+
+  aspect-ratio: 5 / 4;
+
+  object-fit: cover;
+}
+
+.about-copy .eyebrow {
+  margin-bottom: var(--space-md);
+}
+
+.about-copy h2 {
+  margin-bottom: var(--space-lg);
+}
+
+.about-copy p {
+  margin-bottom: var(--space-md);
+
+  color: var(--color-text-muted);
+}
+
+.about-copy .btn {
+  margin-top: var(--space-lg);
+}
+
+/* 4. CULTURE SECTION */
+
+.culture-section {
+  background: #e9f2f1;
+}
+
+.culture-section .info-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.culture-section .info-panel p {
+  margin-bottom: var(--space-md);
+}
+
+.about-text-link {
+  display: inline-block;
+
+  min-height: 44px;
+  padding-block: 0.6rem;
+
+  color: var(--color-primary-dark);
+
+  font-size: 0.875rem;
+  font-weight: 600;
+
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.about-text-link:hover {
+  color: var(--color-secondary);
+}
+
+.culture-section .about-text-link {
+  margin-top: auto;
+}
+
+/* 5. PLACES TO EXPLORE */
+
+.about-place-grid {
+  align-items: stretch;
+}
+
+.about-place-card {
+  height: 100%;
+}
+
+.about-place-card .card-image {
+  aspect-ratio: 16 / 9;
+}
+
+.about-place-card .card-body h3 {
+  font-size: 1.6rem;
+}
+
+.about-place-card .btn {
+  width: 100%;
+}
+
+.about-place-card:target,
+.bay-highlight:target {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+/* 6. YELLOW LEAF BAY */
+
+.bay-highlight {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+
+  align-items: center;
+
+  gap: var(--space-xl);
+
+  margin-top: var(--space-xl);
+  padding: var(--space-lg);
+
+  background: var(--color-background);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.bay-highlight img {
+  width: 100%;
+
+  aspect-ratio: 16 / 10;
+
+  object-fit: cover;
+
+  border-radius: var(--radius-md);
+}
+
+.bay-highlight .eyebrow {
+  margin-bottom: var(--space-md);
+}
+
+.bay-highlight h3 {
+  margin-bottom: var(--space-md);
+
+  font-size: 1.6rem;
+}
+
+.bay-highlight p {
+  color: var(--color-text-muted);
+}
+
+/* 7. FINAL CALL TO ACTION */
+
+.about-cta {
+  padding-block: var(--space-4xl);
+
+  background: var(--color-primary-dark);
+
+  color: var(--color-surface);
+
+  text-align: center;
+}
+
+.about-cta .eyebrow {
+  margin-bottom: var(--space-md);
+
+  color: var(--color-accent);
+}
+
+.about-cta h2 {
+  margin-bottom: var(--space-lg);
+
+  color: var(--color-surface);
+}
+
+.about-cta p {
+  max-width: 660px;
+
+  margin-inline: auto;
+  margin-bottom: var(--space-xl);
+
+  color: #f0f7f7;
+}
+
+.about-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  gap: var(--space-md);
+}
+
+.about-outline-btn {
+  color: var(--color-surface);
+
+  background: transparent;
+
+  border-color: var(--color-surface);
+}
+
+.about-outline-btn:hover {
+  background: var(--color-surface);
+
+  color: var(--color-secondary);
+}
+
+.about-cta :focus-visible {
+  outline-color: var(--color-accent);
+}
+
+/* =========================================
+   RESPONSIVE ABOUT STYLES
+   ========================================= */
+
+@media (max-width: 1100px) {
+  .about-split {
+    gap: var(--space-xl);
+  }
+
+  .island-fact {
+    padding: var(--space-lg);
+  }
+}
+
+@media (max-width: 768px) {
+  .about-hero {
+    min-height: 380px;
+  }
+
+  .about-split {
+    grid-template-columns: 1fr;
+  }
+
+  .about-split .about-copy {
+    order: -1;
+  }
+
+  .about-image img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .island-facts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .island-fact {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+
+    padding: var(--space-md);
+  }
+
+  .island-fact:last-child {
+    border-bottom: 0;
+  }
+
+  .bay-highlight {
+    grid-template-columns: 1fr;
+  }
+
+  .about-cta {
+    padding-block: var(--space-3xl);
+  }
+}
+
+@media (max-width: 540px) {
+  .about-hero {
+    min-height: 340px;
+
+    background-image:
+      linear-gradient(rgba(8, 31, 39, 0.8), rgba(8, 31, 39, 0.8)),
+      url("../assets/images/hero-island.jpg");
+  }
+
+  .about-copy .btn {
+    width: 100%;
+  }
+
+  .about-place-card .card-body h3 {
+    font-size: 1.3rem;
+  }
+
+  .bay-highlight {
+    padding: var(--space-md);
+  }
+
+  .about-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .about-cta-actions .btn {
+    width: 100%;
+  }
+}

@@ -2,14 +2,21 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <meta
       name="description"
-      content="Find essential travel information, helpful tips, and answers to frequently asked questions."
+      content="Prepare for your visit to Taniti with essential
+          information about currency, electricity, language,
+          healthcare, safety, and local regulations."
     />
+
     <title>Plan Your Visit | Visit Taniti</title>
 
     <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+
+    <!-- Google Fonts -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
 
@@ -20,20 +27,29 @@
       rel="stylesheet"
     />
 
+    <!-- Stylesheets -->
+
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/activities.css" />
+    <link rel="stylesheet" href="css/planning.css" />
     <link rel="stylesheet" href="css/responsive.css" />
 
+    <!-- JavaScript -->
+
     <script src="js/main.js" defer></script>
+    <script src="js/planning.js" defer></script>
   </head>
 
   <body data-page="planning">
-    <a href="#main-content" class="skip-link"> Skip to main content </a>
+    <a class="skip-link" href="#main-content"> Skip to main content </a>
 
     <header id="site-header" class="site-header"></header>
 
     <main id="main-content" tabindex="-1">
-      <section class="page-header">
+      <!-- 1. PLANNING HERO -->
+
+      <section class="activities-hero planning-hero">
         <div class="container">
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <ol class="breadcrumb-list">
@@ -45,25 +61,569 @@
             </ol>
           </nav>
 
-          <span class="eyebrow"> BEFORE YOU TRAVEL </span>
+          <span class="eyebrow"> KNOW BEFORE YOU GO </span>
 
-          <h1>Plan Your Visit</h1>
+          <h1>Your adventure, well planned.</h1>
 
           <p>
-            Find essential travel information, helpful tips, and answers to frequently asked questions.
+            Prepare for your island escape with helpful visitor information,
+            practical travel advice, and answers to frequently asked questions.
           </p>
+
+          <a href="#travel-essentials" class="btn btn-accent">
+            View Travel Essentials
+          </a>
         </div>
       </section>
 
-      <!-- Page content will be developed in E3 -->
+      <!-- 2. QUICK ACCESS NAVIGATION -->
+
+      <nav class="planning-shortcuts" aria-label="Travel guide shortcuts">
+        <div class="container planning-shortcut-grid">
+          <a href="#currency">
+            <strong>Currency</strong>
+            <span>U.S. Dollar</span>
+          </a>
+
+          <a href="#electricity">
+            <strong>Electricity</strong>
+            <span>120 Volts</span>
+          </a>
+
+          <a href="#safety">
+            <strong>Safety</strong>
+            <span>Visitor precautions</span>
+          </a>
+
+          <a href="#travel-faq">
+            <strong>Travel FAQs</strong>
+            <span>Find your answers</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- 3. TRAVEL ESSENTIALS
+             UX REVISION E-R01 -->
+
+      <section class="section planning-essentials" id="travel-essentials">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow"> IMPORTANT VISITOR INFORMATION </span>
+
+            <h2>Travel Essentials</h2>
+
+            <p>Review these important details before traveling to Taniti.</p>
+          </div>
+
+          <!-- PRIORITY INFORMATION -->
+
+          <div class="card-grid two-columns priority-grid">
+            <article class="priority-card" id="currency">
+              <span class="priority-symbol" aria-hidden="true"> $ </span>
+
+              <span class="activity-category"> MONEY &amp; PAYMENTS </span>
+
+              <h3>Currency</h3>
+
+              <strong class="priority-value"> U.S. Dollar (USD) </strong>
+
+              <p>
+                Taniti uses the U.S. dollar as its currency. Visitors carrying
+                U.S. dollars do not need to exchange them into another local
+                currency.
+              </p>
+
+              <ul class="planning-list">
+                <li>Many businesses also accept euros and Japanese yen.</li>
+
+                <li>Several banks provide currency exchange services.</li>
+
+                <li>Many businesses accept major credit cards.</li>
+              </ul>
+            </article>
+
+            <article class="priority-card" id="electricity">
+              <span class="priority-symbol" aria-hidden="true"> V </span>
+
+              <span class="activity-category"> POWER &amp; DEVICES </span>
+
+              <h3>Electricity</h3>
+
+              <strong class="priority-value"> 120 Volts </strong>
+
+              <p>
+                Taniti's electrical outlets use 120 volts, the same voltage as
+                in the United States.
+              </p>
+
+              <ul class="planning-list">
+                <li>
+                  Check your electronic devices for voltage compatibility.
+                </li>
+
+                <li>
+                  Confirm outlet and plug compatibility with your accommodation.
+                </li>
+
+                <li>Bring suitable charging accessories for your devices.</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- ADDITIONAL ESSENTIALS -->
+
+          <div class="section-heading additional-heading">
+            <h2>Additional Visitor Information</h2>
+
+            <p>
+              Understand local conditions, regulations, and services before your
+              arrival.
+            </p>
+          </div>
+
+          <div class="card-grid visitor-grid">
+            <!-- Language -->
+
+            <article class="visitor-card" id="language">
+              <span class="visitor-symbol" aria-hidden="true"> Aa </span>
+
+              <h3>Language</h3>
+
+              <p>
+                Many younger Tanitians speak fluent English. English is less
+                common in rural areas, especially among older residents.
+              </p>
+            </article>
+
+            <!-- Healthcare -->
+
+            <article class="visitor-card" id="healthcare">
+              <span class="visitor-symbol" aria-hidden="true"> + </span>
+
+              <h3>Healthcare</h3>
+
+              <p>
+                Taniti has one hospital and several clinics. The hospital has
+                many multilingual employees.
+              </p>
+            </article>
+
+            <!-- Safety -->
+
+            <article class="visitor-card" id="safety">
+              <span class="visitor-symbol" aria-hidden="true"> ! </span>
+
+              <h3>Safety</h3>
+
+              <p>
+                Violent crime is very rare. However, reports of pickpocketing
+                and other petty crimes have increased as tourism has grown.
+              </p>
+
+              <p>
+                Keep valuables secure and remain aware of your surroundings.
+              </p>
+            </article>
+
+            <!-- National Holidays -->
+
+            <article class="visitor-card" id="holidays">
+              <span class="visitor-symbol" aria-hidden="true"> 31 </span>
+
+              <h3>National Holidays</h3>
+
+              <p>
+                Taniti observes many national holidays. Restaurants and tourist
+                attractions may close during these periods.
+              </p>
+
+              <p>Confirm opening hours when planning your activities.</p>
+            </article>
+
+            <!-- Alcohol Regulations -->
+
+            <article class="visitor-card" id="alcohol">
+              <span class="visitor-symbol" aria-hidden="true"> 18+ </span>
+
+              <h3>Alcohol Regulations</h3>
+
+              <p>
+                The legal drinking age is 18. Alcohol cannot be sold or served
+                between midnight and 9 a.m.
+              </p>
+            </article>
+
+            <!-- Transportation -->
+
+            <article class="visitor-card" id="travel-transportation">
+              <span class="visitor-symbol" aria-hidden="true"> &rarr; </span>
+
+              <h3>Transportation</h3>
+
+              <p>
+                Rental cars are available near the airport. Public buses serve
+                Taniti City daily from 5 a.m. to 11 p.m.
+              </p>
+
+              <a href="transportation.html" class="planning-link">
+                View Transportation &rarr;
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. TRAVEL FAQ -->
+
+      <section class="section bg-surface" id="travel-faq">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow"> FIND YOUR ANSWERS </span>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <p>Search for a topic or select a question to reveal its answer.</p>
+          </div>
+
+          <div class="faq-search-panel" id="faq-search-panel" hidden>
+            <label for="faq-search"> Search travel questions </label>
+
+            <div class="faq-search-row">
+              <input
+                type="search"
+                id="faq-search"
+                placeholder="Currency, electricity, safety..."
+                autocomplete="off"
+                aria-controls="travel-faq-list"
+              />
+
+              <button
+                type="button"
+                id="clear-faq-search"
+                class="btn btn-secondary"
+              >
+                Clear
+              </button>
+            </div>
+
+            <p id="faq-results" class="results-count" role="status"></p>
+          </div>
+
+          <div class="travel-faq-list" id="travel-faq-list">
+            <details
+              class="travel-question"
+              data-keywords="money usd dollars exchange"
+            >
+              <summary>What currency does Taniti use?</summary>
+
+              <p>
+                Taniti uses the U.S. dollar. Many businesses also accept euros
+                and yen.
+              </p>
+            </details>
+
+            <details
+              class="travel-question"
+              data-keywords="power voltage outlets adapter charger"
+            >
+              <summary>What voltage are the electrical outlets?</summary>
+
+              <p>
+                Power outlets are 120 volts, the same voltage used in the United
+                States. Confirm plug compatibility separately.
+              </p>
+            </details>
+
+            <details
+              class="travel-question"
+              data-keywords="payment debit credit visa mastercard"
+            >
+              <summary>Are major credit cards accepted?</summary>
+
+              <p>
+                Many businesses accept major credit cards. Confirm accepted
+                payment methods with individual businesses.
+              </p>
+            </details>
+
+            <details
+              class="travel-question"
+              data-keywords="bank banking currency exchange"
+            >
+              <summary>Where can I exchange foreign currency?</summary>
+
+              <p>Several banks on Taniti provide currency exchange services.</p>
+            </details>
+
+            <details
+              class="travel-question"
+              data-keywords="english communication language"
+            >
+              <summary>Is English spoken in Taniti?</summary>
+
+              <p>
+                Many younger Tanitians speak fluent English, but little English
+                is spoken in rural areas, particularly among older residents.
+              </p>
+            </details>
+
+            <details
+              class="travel-question"
+              data-keywords="hospital medical clinic doctor healthcare"
+            >
+              <summary>What healthcare services are available?</summary>
+
+              <p>
+                Taniti has one hospital and several clinics. The hospital has
+                many multilingual employees.
+              </p>
+            </details>
+
+            <details
+              class="travel-question"
+              data-keywords="crime theft safety pickpocket"
+            >
+              <summary>Is Taniti safe for tourists?</summary>
+
+              <p>
+                Violent crime is very rare. Visitors should nevertheless take
+                precautions against pickpocketing and other petty crimes.
+              </p>
+            </details>
+
+            <details
+              class="travel-question"
+              data-keywords="holiday closures restaurants attractions"
+            >
+              <summary>Are businesses open on national holidays?</summary>
+
+              <p>
+                Many restaurants and tourist attractions close on national
+                holidays. Plan accordingly and confirm opening hours.
+              </p>
+            </details>
+
+            <details
+              class="travel-question"
+              data-keywords="alcohol drinking age beer wine"
+            >
+              <summary>What are the local alcohol regulations?</summary>
+
+              <p>
+                The legal drinking age is 18. Alcohol cannot be served or sold
+                between midnight and 9 a.m.
+              </p>
+            </details>
+
+            <details
+              class="travel-question"
+              data-keywords="car rental airport transportation"
+            >
+              <summary>Where can I rent a car?</summary>
+
+              <p>A local rental agency is located near the airport.</p>
+
+              <a href="transportation.html#rental-cars" class="planning-link">
+                View Rental Car Information
+              </a>
+            </details>
+
+            <details
+              class="travel-question"
+              data-keywords="bus schedule transit public transport"
+            >
+              <summary>What are the public bus operating hours?</summary>
+
+              <p>
+                Public buses serve Taniti City every day from 5 a.m. to 11 p.m.
+              </p>
+            </details>
+
+            <details
+              class="travel-question"
+              data-keywords="booking reservation payment inquiry"
+            >
+              <summary>Can I make real reservations on this website?</summary>
+
+              <p>
+                No. Visit Taniti is an educational prototype. Activity, lodging,
+                and rental inquiries are demonstrations only. No payments or
+                reservations are processed.
+              </p>
+            </details>
+          </div>
+
+          <!-- NO SEARCH RESULTS -->
+
+          <div class="faq-empty" id="faq-empty" hidden>
+            <h3>No matching questions</h3>
+
+            <p>
+              Try another search term or clear your search to view every
+              question.
+            </p>
+
+            <button type="button" class="btn btn-primary" id="reset-faq-search">
+              Show All Questions
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. INTERACTIVE TRAVEL CHECKLIST -->
+
+      <section class="section" id="travel-checklist">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow"> GET READY FOR YOUR TRIP </span>
+
+            <h2>Your Travel Preparation Checklist</h2>
+
+            <p>
+              Keep track of important preparation tasks as you organize your
+              island vacation.
+            </p>
+          </div>
+
+          <div class="checklist-panel">
+            <div class="checklist-header">
+              <h3>Vacation Preparation</h3>
+
+              <p id="checklist-count" role="status">0 of 8 tasks completed</p>
+            </div>
+
+            <progress
+              id="checklist-progress"
+              class="checklist-progress"
+              value="0"
+              max="8"
+              aria-label="Travel preparation progress"
+            ></progress>
+
+            <div class="travel-checklist-items">
+              <label class="travel-checklist-item">
+                <input type="checkbox" data-checklist="accommodation" />
+
+                <span>Choose your accommodation</span>
+              </label>
+
+              <label class="travel-checklist-item">
+                <input type="checkbox" data-checklist="arrival" />
+
+                <span>Plan your arrival in Taniti</span>
+              </label>
+
+              <label class="travel-checklist-item">
+                <input type="checkbox" data-checklist="transportation" />
+
+                <span>Organize ground transportation</span>
+              </label>
+
+              <label class="travel-checklist-item">
+                <input type="checkbox" data-checklist="activities" />
+
+                <span>Choose activities and attractions</span>
+              </label>
+
+              <label class="travel-checklist-item">
+                <input type="checkbox" data-checklist="currency" />
+
+                <span>Prepare currency and payment methods</span>
+              </label>
+
+              <label class="travel-checklist-item">
+                <input type="checkbox" data-checklist="electricity" />
+
+                <span>Check electrical device compatibility</span>
+              </label>
+
+              <label class="travel-checklist-item">
+                <input type="checkbox" data-checklist="safety" />
+
+                <span>Review healthcare and safety information</span>
+              </label>
+
+              <label class="travel-checklist-item">
+                <input type="checkbox" data-checklist="holidays" />
+
+                <span>Check holidays and attraction opening hours</span>
+              </label>
+            </div>
+
+            <div class="checklist-footer">
+              <p>
+                Checklist progress is saved locally in your browser when
+                supported.
+              </p>
+
+              <button
+                type="button"
+                id="reset-checklist"
+                class="btn btn-secondary"
+              >
+                Reset Checklist
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CONTINUE PLANNING -->
+
+      <section class="activity-planning">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow"> BUILD YOUR ISLAND ADVENTURE </span>
+
+            <h2>Make your travel plans.</h2>
+          </div>
+
+          <div class="card-grid">
+            <article class="info-panel">
+              <h3>Things to Do</h3>
+
+              <p>
+                Explore activities, sightseeing, beaches, and local
+                entertainment.
+              </p>
+
+              <a href="things-to-do.html" class="btn btn-primary">
+                Explore Experiences
+              </a>
+            </article>
+
+            <article class="info-panel">
+              <h3>Where to Stay</h3>
+
+              <p>Discover accommodation options for your island vacation.</p>
+
+              <a href="where-to-stay.html" class="btn btn-primary">
+                Explore Accommodations
+              </a>
+            </article>
+
+            <article class="info-panel">
+              <h3>Getting Around</h3>
+
+              <p>
+                Review arrival information and local transportation options.
+              </p>
+
+              <a href="transportation.html" class="btn btn-secondary">
+                View Transportation
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer class="site-footer" id="site-footer"></footer>
+    <footer id="site-footer" class="site-footer"></footer>
 
     <noscript>
       <p>
-        JavaScript is required to display the shared navigation and interactive
-        features of this prototype.
+        Travel information remains available, but search, checklist saving, and
+        shared navigation require JavaScript.
       </p>
     </noscript>
   </body>
